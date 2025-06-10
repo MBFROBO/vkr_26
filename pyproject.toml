@@ -1,0 +1,3 @@
+[[tool.mypy.overrides]]
+module = ["celery.*"]
+follow_untyped_imports = true

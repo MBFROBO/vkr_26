@@ -1,1 +1,5 @@
 /venv
+/.mypy_cache
+*.pyc
+__pycache
+.DS_Store
