@@ -14,6 +14,8 @@ templates = Jinja2Templates(directory="templates")
 def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
+@app.post("/create_session", status_code=200)
+def create_session()
 
 
 @app.post("/tasks", status_code=201)

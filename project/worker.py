@@ -1,5 +1,6 @@
 import os
 import time
+from ..model import main
 from celery import Celery
 
 
