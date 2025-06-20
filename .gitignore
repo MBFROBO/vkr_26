@@ -1,5 +1,7 @@
 /venv
 /.mypy_cache
+/.vscode
+
 *.pyc
 __pycache
 .DS_Store
