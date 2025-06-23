@@ -19,7 +19,9 @@ def test_create_session(test_app):
 
 
 def test_delete_session(test_app):
-    response = test_app.delete("/delete_session", json={"session_id": session_id})
+    global session_id
+    print(session_id)
+    response = test_app.delete("/delete_session", headers={"session_id": session_id})
     assert response.status_code == 200
     assert "message" in response.json()
     assert response.json()["message"] == "Session deleted successfully"

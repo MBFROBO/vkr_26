@@ -1,6 +1,7 @@
 
 
-from fastapi import Body, FastAPI, Form, Request
+from fastapi import Body, FastAPI, Form, Request, Header
+from typing import Annotated
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -37,7 +38,7 @@ def create_session():
 
 
 @app.delete("/delete_session", status_code = 200)
-def delete_session(session_id: str = Form(...)):
+def delete_session(session_id: Annotated[str | None, Header()] = None):
     """
     Завершаем сессию по её UUID
     Example:

@@ -16,9 +16,9 @@ services:
 
     worker:
         build: .
-        command: celery -A worker.celery worker --loglevel=info --logfile=logs/celery.log
+        command: celery -A project.worker.celery worker --loglevel=info --logfile=logs/celery.log
         volumes:
-            - ./project:/usr/src/app
+            - ./project:/usr/src/app/project
         environment:
             - CELERY_BROKER_URL=redis://redis:6379/0
             - CELERY_RESULT_BACKEND=redis://redis:6379/0
@@ -26,23 +26,21 @@ services:
             - web
             - redis
 
+    # model:
+    #     build: .
+    #     command: python3 -m project.model
+    #     volumes:
+    #         - ./project:/usr/src/app/project
+    #     environment:
+    #         - CELERY_BROKER_URL=redis://redis:6379/0
+    #         - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    #     depends_on:
+    #         - web
+    #         - redis
+
     redis:
         image: redis:7
 
-    # database:
-    #     image: ankane/pgvector:latest
-    #     container_name: postgres-ai_agent-pgvector
-    #     restart: always
-    #     # or set shared memory limit when deploy via swarm stack
-    #     volumes:
-    #         - database_ai_agent_volume:/var/lib/postgresql/ai_agent/data
-    #     environment:
-    #         POSTGRES_USER: postgres
-    #         POSTGRES_PASSWORD: postgres_ai_agent
-    #         POSTGRES_DB: pgvector_db 
-
-    #     ports:
-    #         - "5480:5432"
 
     dashboard:
         build: .
@@ -56,6 +54,3 @@ services:
             - web
             - redis
             - worker
-
-# volumes:
-#     database_ai_agent_volume:
