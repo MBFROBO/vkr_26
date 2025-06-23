@@ -1,6 +1,5 @@
 from uuid import uuid4
 
-
 class Session:
     def __init__(self):
         self.__sessions: list[str] = []

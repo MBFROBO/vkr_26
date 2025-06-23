@@ -1,5 +1,5 @@
-from .main import app
+from . import main
 
-__all__ = [
-    'app'
+_all__ = [
+    'main'
 ]

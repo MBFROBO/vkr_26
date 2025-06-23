@@ -1,17 +1,18 @@
-import session
+
 
 from fastapi import Body, FastAPI, Form, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from worker import create_task
+from .session import Session
+from .worker import create_task
 
 
 app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory="project/static"), name="static")
+templates = Jinja2Templates(directory="project/templates")
 
-Session = session.Session()
+session_object = Session()
 
 
 @app.get("/")
@@ -19,7 +20,7 @@ def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
 
-@app.get("/create_session", status_code=200)
+@app.get("/create_session", status_code = 200)
 def create_session():
     """
     Создаём новую сессию и возвращаем её UUID
@@ -32,10 +33,10 @@ def create_session():
     ```
 
     """
-    return JSONResponse({"session_id": Session.create_session()})
+    return JSONResponse({"session_id": session_object.create_session()})
 
 
-@app.delete("/delete_session", status_code=200)
+@app.delete("/delete_session", status_code = 200)
 def delete_session(session_id: str = Form(...)):
     """
     Завершаем сессию по её UUID
@@ -46,7 +47,7 @@ def delete_session(session_id: str = Form(...)):
     }
     ```
     """
-    Session.delete_session(session_id)
+    session_object.delete_session(session_id)
     return JSONResponse({"message": "Session deleted successfully"})
 
 
