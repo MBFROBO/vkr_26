@@ -1,0 +1,416 @@
+Поиск файлов и папок  |  Google Drive  |  Google for Developers
+Перейти к основному контенту
+Google
+Workspace
+Главная
+Google Drive
+Все продукты
+Приложения Google Workspace
+Консоль администратора
+Облачный поиск
+Gmail
+Google Calendar
+Google Chat
+Google Classroom
+Google Docs
+Google Drive
+,
+Google Forms
+Google Keep
+Гугл встречи
+Google Sheets
+Google Sites
+Google Slides
+Гугл Задачи
+Google Сейф
+Расширяйте, автоматизируйте и делитесь
+Дополнения
+Apps Script
+Приложения для чата
+Приложения для Диска
+Торговая площадка
+Ресурсы
+Инструменты
+Консоль администратора
+Панель управления скриптами приложений
+Консоль Google Cloud
+Проводник API
+Создатель карточек
+Обучение и поддержка
+С чего начать
+Кодлабы
+Поддержка для разработчиков
+Обновления
+Блог
+Превью разработчиков
+Новости
+X (Твиттер)
+YouTube
+/
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Polski
+Português – Brasil
+Tiếng Việt
+Türkçe
+Русский
+עברית
+العربيّة
+فارسی
+हिंदी
+বাংলা
+ภาษาไทย
+中文 – 简体
+中文 – 繁體
+日本語
+한국어
+Войти
+Google Drive
+Обзор
+Руководства
+Справочные материалы
+Примеры
+Поддержка
+Google
+Workspace
+Главная
+Google Drive
+Обзор
+Руководства
+Справочные материалы
+Примеры
+Поддержка
+Все продукты
+Ещё
+Ресурсы
+Ещё
+Начать
+Обзор API Диска
+Начало работы с Google Workspace
+Настроить согласие OAuth
+API Диска
+Выберите области действия
+Краткое руководство
+JavaScriptGoJavaNode.jsPythonЛаборатория Python
+Управление файлами и папками
+ОбзорСоздание файлов и управление имиЗагрузить данные файлаЗагрузка и экспорт файловУправление версиями файловУправление длительными операциямиСоздание и заполнение папокВыбросить или удалить файлы и папкиПоиск файлов и папок
+Управление разрешениями и общим доступом
+Делитесь файлами, папками и дискамиУправление ожидающими предложениями доступа,Управление ожидающими предложениями доступаУправляйте папками с ограниченным и расширенным доступомПередача права собственности на файл,Передача права собственности на файлЗащитить содержимое файла от модификацииДоступ к файлам с общим доступом по ссылке с использованием ключей ресурсов
+Работа с данными приложений и файлов
+Хранить данные приложенияУправление метаданными файлаДобавить пользовательские свойства файлаУправление комментариями и ответамиСоздать ярлык для файла на ДискеСоздайте ярлык для содержимого приложения
+Сбор информации о пользователе
+Вернуть информацию о пользователе, Вернуть информацию о пользователе
+Обработка изменений
+ОбзорОпределите, какой журнал изменений отслеживатьОтслеживайте изменения для пользователей и общих дисковПолучить измененияПолучать уведомления об изменениях ресурсов
+Интеграция с пользовательским интерфейсом Диска
+ОбзорНастройка интеграции пользовательского интерфейса DriveИнтеграция с кнопкой «Новый» интерфейса DriveИнтеграция с контекстным меню Drive UI «Открыть с помощью»
+Интегрируйте виджеты Диска в свое веб-приложение
+Показать Google PickerДобавьте кнопку «Сохранить на диск».Добавьте кнопку «Поделиться»
+Интеграция с общими дисками
+ОбзорРеализовать поддержку общего дискаУправление общими дискамиПоиск общих дисков
+Управление ярлыками
+ОбзорУстановить поле меткиОтменить установку поля ярлыкаУдалить ярлыкСписок меток из файлаВернуть определенные метки из файлаПоиск по ярлыку или полю
+Методы и лучшие практики
+Возвращать определенные поляПовысить производительность
+Устранение неполадок
+Устранить ошибкиУстранение неполадок аутентификации и авторизации
+Опубликуйте свое приложение для Диска
+Используйте бренд Google ДискаПродвигайте и рекламируйте свое приложениеОпубликуйте свое приложение для Диска
+Оставаться в курсе
+Миграция с Drive Android API
+Переход на Drive API v3
+Руководство по переходуРуководство по сравнениюСравнительная ссылкаРуководство по Drive API v2
+API действий на Диске
+Обзор
+Модель данных
+Делать запросы
+Миграция с версии 1
+Краткое руководство
+JavaScriptGoogle Apps ScriptGoJavaNode.jsPython
+Настройте свое приложение
+Как создать проектУстановить клиентскую библиотеку
+Устранение неполадок
+Устранение неполадок аутентификации и авторизации
+API ярлыков дисков
+Обзор
+Жизненный цикл этикетки
+Настройка областей и доступ администратора
+Сравните v2beta и v2
+Краткое руководство
+PythonNode.js
+Создать и опубликовать ярлык
+Обновить ярлык
+Отключить, включить и удалить ярлыки
+Ярлыки поиска
+Устранение неполадок
+Устранение неполадок аутентификации и авторизации
+API выбора Google
+Обзор
+Пример кода
+Расширьте и автоматизируйте
+Дополнения
+Apps Script
+Приложения Google Workspace
+Консоль администратора
+Облачный поиск
+Gmail
+Google Calendar
+Google Chat
+Google Classroom
+Google Docs
+Google Drive
+,
+Google Forms
+Google Keep
+Гугл встречи
+Google Sheets
+Google Sites
+Google Slides
+Гугл Задачи
+Google Сейф
+Расширяйте, автоматизируйте и делитесь
+Дополнения
+Apps Script
+Приложения для чата
+Приложения для Диска
+Торговая площадка
+Инструменты
+Консоль администратора
+Панель управления скриптами приложений
+Консоль Google Cloud
+Проводник API
+Создатель карточек
+Обучение и поддержка
+С чего начать
+Кодлабы
+Поддержка для разработчиков
+Обновления
+Блог
+Превью разработчиков
+Новости
+X (Твиттер)
+YouTube
+Эта страница переведена с помощью Cloud Translation API.
+Главная
+Google Workspace
+Google Drive
+Руководства
+Отправить отзыв
+Поиск файлов и папок
+Оптимизируйте свои подборки
+Сохраняйте и классифицируйте контент в соответствии со своими настройками.
+API Google Диска поддерживает несколько способов поиска файлов и папок. Вы можете использовать метод files.list для возврата всех или некоторых файлов и папок пользователя Диска. Метод files.list также можно использовать для получения идентификатора fileId , необходимого для некоторых методов ресурсов (таких как files.get и files.update ). Поиск всех файлов и папок на «Моем диске» текущего пользователя. Используйте метод files.list без каких-либо параметров, чтобы вернуть все файлы и папки.GET https://www.googleapis.com/drive/v3/files
+Поиск определенных файлов или папок на «Моем диске» текущего пользователя. Для поиска определенного набора файлов или папок используйте поле строки запроса q с методом files.list для фильтрации возвращаемых файлов путем объединения одного или нескольких условий поиска. Строка запроса состоит из следующих трех частей: query_term operator values Где: query_term — это термин или поле запроса для поиска. operator определяет условие для термина запроса. values — это конкретные значения, которые вы хотите использовать для фильтрации результатов поиска. Чтобы просмотреть условия запроса и операторы, которые можно использовать для фильтрации файлов и папок, см . Условия и операторы поисковых запросов . Например, следующая строка запроса фильтрует поиск и возвращает только папки, устанавливая тип MIME:q: mimeType = 'application/vnd.google-apps.folder'
+Дополнительную информацию о типах MIME см. в разделе Типы MIME, поддерживаемые Google Workspace и Google Диском . Примеры строк запроса В следующей таблице приведены примеры некоторых основных строк запроса. Фактический код различается в зависимости от клиентской библиотеки, которую вы используете для поиска. Важно! Следующие условия запроса используют поля из Drive API v3 . Некоторые поля ресурсов изменились в версии v2 и v3. Например, files.name заменяет files.title . Если вы используете Drive API версии 2 , настройте эти запросы так, чтобы они использовали поля версии 2. Дополнительную информацию см. в справке по сравнению Drive API v2 и v3 . Вы также должны избегать специальных символов в именах файлов, чтобы убедиться, что запрос работает правильно. Например, если имя файла содержит как апостроф ( ' ), так и обратную косую черту ( "\" ), используйте обратную косую черту, чтобы экранировать их: name contains 'quinn\'s paper\\essay' . Примечание. В этих примерах используется незакодированный параметр q , где name = 'hello' закодировано как name+%3d+%27hello%27 . Клиентские библиотеки обрабатывают эту кодировку автоматически. Что вы хотите запросить Пример Файлы с именем «привет» name = 'hello' Файлы с именем, содержащим слова «привет» и «до свидания» name contains 'hello' and name contains 'goodbye' Файлы с именем, не содержащим слова «привет» not name contains 'hello' Файлы, содержащие текст «важно» и в корзину fullText contains 'important' and trashed = true Файлы, содержащие слово «привет» fullText contains 'hello' Файлы, в которых нет слова «привет» not fullText contains 'hello' Файлы, содержащие точную фразу «привет, мир» fullText contains '"hello world"' Файлы с запросом, содержащим символ "\" (например, "\authors"). fullText contains '\\authors' Файлы, являющиеся папками mimeType = 'application/vnd.google-apps.folder' Файлы, не являющиеся папками mimeType != 'application/vnd.google-apps.folder' Файлы, измененные после определенной даты (часовой пояс по умолчанию — UTC). modifiedTime > '2012-06-04T12:00:00' Файлы изображений или видео, измененные после определенной даты. modifiedTime > '2012-06-04T12:00:00' and (mimeType contains 'image/' or mimeType contains 'video/') Файлы, помеченные звездочкой starred = true Файлы в коллекции (например, идентификатор папки в parents коллекции) '1234567' in parents Файлы в папке данных приложения в коллекции 'appDataFolder' in parents Файлы, владельцем которых является пользователь «test@example.org». 'test@example.org' in owners Файлы, для которых у пользователя «test@example.org» есть разрешение на запись. 'test@example.org' in writers Файлы, для которых у членов группы «group@example.org» есть разрешение на запись. 'group@example.org' in writers Файлы, которыми поделился авторизованный пользователь со словом «привет» в имени. sharedWithMe and name contains 'hello' Файлы с настраиваемым свойством файла, видимые всем приложениям. properties has { key='mass' and value='1.3kg' } Файлы с настраиваемым свойством файла, принадлежащим запрашивающему приложению. appProperties has { key='additionalID' and value='8e8aceg2af2ge72e78' } Файлы, к которым не был предоставлен общий доступ никому или доменам (только личные или доступные только определенным пользователям или группам). visibility = 'limited' Фильтрация результатов поиска с помощью клиентской библиотеки В следующем примере кода показано, как использовать клиентскую библиотеку для фильтрации результатов поиска по именам файлов и идентификаторам файлов JPEG. В этом примере используется термин запроса mimeType , чтобы сузить результаты до файлов типа image/jpeg . Он также устанавливает spaces для drive , чтобы еще больше сузить поиск до места на Диске . Когда nextPageToken возвращает null , результатов больше нет. Примечание. Если вы используете более старую версию Drive API v2, примеры кода можно найти на GitHub . Узнайте, как перейти на Drive API v3 .  Ява диск/фрагменты/drive_v3/src/main/java/SearchFile.java Посмотреть на GitHub import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
+import com.google.api.services.drive.model.File;
+import com.google.api.services.drive.model.FileList;
+import com.google.auth.http.HttpCredentialsAdapter;
+import com.google.auth.oauth2.GoogleCredentials;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+/* Class to demonstrate use-case of search files. */
+public class SearchFile {
+/**
+* Search for specific set of files.
+*
+* @return search result list.
+* @throws IOException if service account credentials file not found.
+*/
+public static List<File> searchFile() throws IOException {
+/*Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity for
+guides on implementing OAuth2 for your application.*/
+GoogleCredentials credentials = GoogleCredentials.getApplicationDefault()
+.createScoped(Arrays.asList(DriveScopes.DRIVE_FILE));
+HttpRequestInitializer requestInitializer = new HttpCredentialsAdapter(
+credentials);
+// Build a new authorized API client service.
+Drive service = new Drive.Builder(new NetHttpTransport(),
+GsonFactory.getDefaultInstance(),
+requestInitializer)
+.setApplicationName("Drive samples")
+.build();
+List<File> files = new ArrayList<File>();
+String pageToken = null;
+do {
+FileList result = service.files().list()
+.setQ("mimeType='image/jpeg'")
+.setSpaces("drive")
+.setFields("nextPageToken, items(id, title)")
+.setPageToken(pageToken)
+.execute();
+for (File file : result.getFiles()) {
+System.out.printf("Found file: %s (%s)\n",
+file.getName(), file.getId());
+}
+files.addAll(result.getFiles());
+pageToken = result.getNextPageToken();
+} while (pageToken != null);
+return files;
+}
+} Питон диск/фрагменты/drive-v3/file_snippet/search_file.py Посмотреть на GitHub import google.auth
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+def search_file():
+"""Search file in drive location
+Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity
+for guides on implementing OAuth2 for the application.
+"""
+creds, _ = google.auth.default()
+try:
+# create drive api client
+service = build("drive", "v3", credentials=creds)
+files = []
+page_token = None
+while True:
+# pylint: disable=maybe-no-member
+response = (
+service.files()
+.list(
+q="mimeType='image/jpeg'",
+spaces="drive",
+fields="nextPageToken, files(id, name)",
+pageToken=page_token,
+)
+.execute()
+)
+for file in response.get("files", []):
+# Process change
+print(f'Found file: {file.get("name")}, {file.get("id")}')
+files.extend(response.get("files", []))
+page_token = response.get("nextPageToken", None)
+if page_token is None:
+break
+except HttpError as error:
+print(f"An error occurred: {error}")
+files = None
+return files
+if __name__ == "__main__":
+search_file() Node.js диск/фрагменты/drive_v3/file_snippets/search_file.js Посмотреть на GitHub /**
+* Search file in drive location
+* @return{obj} data file
+* */
+async function searchFile() {
+const {GoogleAuth} = require('google-auth-library');
+const {google} = require('googleapis');
+// Get credentials and build service
+// TODO (developer) - Use appropriate auth mechanism for your app
+const auth = new GoogleAuth({
+scopes: 'https://www.googleapis.com/auth/drive',
+});
+const service = google.drive({version: 'v3', auth});
+const files = [];
+try {
+const res = await service.files.list({
+q: 'mimeType=\'image/jpeg\'',
+fields: 'nextPageToken, files(id, name)',
+spaces: 'drive',
+});
+Array.prototype.push.apply(files, res.files);
+res.data.files.forEach(function(file) {
+console.log('Found file:', file.name, file.id);
+});
+return res.data.files;
+} catch (err) {
+// TODO(developer) - Handle error
+throw err;
+}
+}PHP диск/фрагменты/drive_v3/src/DriveSearchFiles.php Посмотреть на GitHub use Google\Client;
+use Google\Service\Drive;
+function searchFiles()
+{
+try {
+$client = new Client();
+$client->useApplicationDefaultCredentials();
+$client->addScope(Drive::DRIVE);
+$driveService = new Drive($client);
+$files = array();
+$pageToken = null;
+do {
+$response = $driveService->files->listFiles(array(
+'q' => "mimeType='image/jpeg'",
+'spaces' => 'drive',
+'pageToken' => $pageToken,
+'fields' => 'nextPageToken, files(id, name)',
+));
+foreach ($response->files as $file) {
+printf("Found file: %s (%s)\n", $file->name, $file->id);
+}
+array_push($files, $response->files);
+$pageToken = $response->pageToken;
+} while ($pageToken != null);
+return $files;
+} catch(Exception $e) {
+echo "Error Message: ".$e;
+}
+}Поиск файлов с настраиваемым свойством файла Для поиска файлов с настраиваемым свойством файла используйте либо properties , либо поисковый запрос appProperties с ключом и значением. Например, чтобы найти настраиваемое свойство файла, которое является частным для запрашивающего приложения, под названием additionalID со значением 8e8aceg2af2ge72e78 :appProperties has { key='additionalID' and value='8e8aceg2af2ge72e78' }
+Дополнительные сведения см. в разделе Добавление пользовательских свойств файла . Поиск файлов с определенной меткой или значением поля Для поиска файлов с определенными метками используйте поисковый запрос labels с определенным идентификатором метки. Например: 'labels/ LABEL_ID ' in labels . В случае успеха тело ответа содержит все экземпляры файлов, к которым применена метка. Для поиска файлов без определенного идентификатора метки: Not 'labels/ LABEL_ID ' in labels . Вы также можете искать файлы по определенным значениям полей. Например, для поиска файлов с текстовым значением: labels/ LABEL_ID .text_field_id =' TEXT ' . Дополнительную информацию см. в разделе Поиск файлов с определенной меткой или значением поля . Поиск по корпусу Поиски, вызывающие files.list , по умолчанию используют corpora user . Для поиска других корпусов, например файлов, общих для domain , установите параметр corpora . В рамках одного запроса можно выполнять поиск по нескольким корпусам, однако могут быть возвращены неполные результаты, если объединенные корпуса слишком велики. Если incompleteSearch в теле ответа имеет true , то не все документы были возвращены. В этом случае вам следует сузить свой запрос, выбрав другую корпорацию, например user или drive . Связанные темы Поиск общих дисков Условия и операторы поисковых запросов Типы MIME, поддерживаемые Google Workspace и Google Drive Роли и разрешения Поиск файлов с определенной меткой или значением поля
+Отправить отзыв
+Если не указано иное, контент на этой странице предоставляется по лицензии Creative Commons "С указанием авторства 4.0", а примеры кода – по лицензии Apache 2.0. Подробнее об этом написано в правилах сайта. Java – это зарегистрированный товарный знак корпорации Oracle и ее аффилированных лиц.
+Последнее обновление: 2025-06-11 UTC.
+Соцсети
+Блог
+Instagram
+LinkedIn
+X (Твиттер)
+YouTube
+Программы
+Google Developer Groups
+Google Developer Experts
+Accelerators
+Women Techmakers
+Google Cloud & NVIDIA
+Консоли разработчика
+Google API Console
+Google Cloud Platform Console
+Google Play Console
+Firebase Console
+Actions on Google Console
+Cast SDK Developer Console
+Chrome Web Store Dashboard
+Google Home Developer Console
+Android
+Chrome
+Firebase
+Google Cloud Platform
+Google AI
+Все продукты
+Условия использования
+Конфиденциальность
+Manage cookies
+Подписаться на рассылку Google Developers
+Подписаться
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Polski
+Português – Brasil
+Tiếng Việt
+Türkçe
+Русский
+עברית
+العربيّة
+فارسی
+हिंदी
+বাংলা
+ภาษาไทย
+中文 – 简体
+中文 – 繁體
+日本語
+한국어
