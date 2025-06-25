@@ -1,27 +1,29 @@
 from uuid import uuid4
+from dataclasses import dataclass
+
+
+@dataclass
+class SessionData:
+    session_id: str
+    task: object
+
+    @property
+    def get_vals(self):
+        return self.session_id, self.task
+
 
 class Session:
     def __init__(self):
-        self.__sessions: list[str] = []
-        self.__tasks: list[str] = []
+        self.__sessions: dict[str, object] = {}
 
-    def create_session(self):
+    def create_session(self, model: object) -> str:
         _session = str(uuid4())
-        self.__sessions.append(_session)
+        k, v = SessionData(session_id=_session, task = model).get_vals
+        self.__sessions[k] = v
         return _session
 
     def delete_session(self, session):
-        self.__sessions = list(set(self.__sessions) - set([session]))
+        self.__sessions.pop(session, None)
 
     def get_sessions_list(self) -> list:
-        return self.__sessions
-    
-    def add_task(self, task_id: str):
-        self.__tasks.append(task_id)
-    
-    def get_tasks_list(self) -> list:
-        return self.__tasks
-    
-    
-    
-
+        return list(self.__sessions.items())

@@ -1,12 +1,15 @@
-
-
 from fastapi import Body, FastAPI, Form, Request, Header
 from typing import Annotated
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from .session import Session
-from .worker import create_task
+from .worker import (
+    create_task,
+    generate_answer,
+    generate_summary,
+    generate_followup_questions,
+)
 
 
 app = FastAPI()
@@ -17,12 +20,12 @@ session_object = Session()
 
 
 @app.get("/")
-def home(request: Request):
+async def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
 
-@app.get("/create_session", status_code = 200)
-def create_session():
+@app.get("/create_session", status_code=200)
+async def create_session():
     """
     Создаём новую сессию и возвращаем её UUID
 
@@ -34,11 +37,28 @@ def create_session():
     ```
 
     """
-    return JSONResponse({"session_id": session_object.create_session()})
+    session_id = session_object.create_session(create_task.delay())
+    return JSONResponse({"session_id": session_id})
 
 
-@app.delete("/delete_session", status_code = 200)
-def delete_session(session_id: Annotated[str | None, Header()] = None):
+@app.get("/chat/start/{session_id}", status_code=200)
+async def func_start_chat(session_id: str, request: Request):
+    """
+    Начинаем чат с пользователем по его UUID сессии
+    """
+    return start_chat.delay(session_id=session_id)
+
+
+@app.post("/chat/send/{session_id}", status_code=200)
+async def func_chat(session_id: str, question: Annotated[str | None, Form()] = None):
+    """
+    Отправляем сообщение в чат с пользователем по его UUID сессии
+    """
+    return JSONResponse({"message": "Chat message sent"})
+
+
+@app.delete("/delete_session", status_code=200)
+async def delete_session(session_id: Annotated[str | None, Header()] = None):
     """
     Завершаем сессию по её UUID
     Example:
@@ -52,13 +72,6 @@ def delete_session(session_id: Annotated[str | None, Header()] = None):
     return JSONResponse({"message": "Session deleted successfully"})
 
 
-@app.post("/tasks", status_code=201)
-def run_task(payload=Body(...)):
-    task_type = payload["type"]
-    task = create_task.delay(int(task_type))
-    return JSONResponse({"task_id": task.id})
-
-
 @app.get("/tasks/{task_id}")
-def get_status(task_id):
+async def get_status(task_id):
     return JSONResponse(task_id)
