@@ -6,26 +6,79 @@ class ContextTemplate:
     """
     def __init__(self, session):
         self.session = session
-        self.context_system = {}
-        self.context_user = {}
-        self.context_assistant = {}
+        self.context_system = self.__init_system_context()
+        self.context_user =  self.__init_user_context()
+        self.context_assistant = self.__init_assistant_context()
 
-    def set_context_system(self, context: str):
-        self.context_system += context
+    def __init_system_context(self):
+        """
+            Инициализирует системный контекст, который содержит инструкции для помощника.
+        """
+        context = {
+            "role": 'system', 
+            "content": """
+                Вы - помощник бизнес-аналитик. Ваша задача - определить проблему, которую хочет решить пользователь.
+                Вы должны задавать 3 или уточняющих вопроса, чтобы понять контекст и потребности пользователя.
+                Вы должны быть вежливы, профессиональны и предоставлять точные ответы на вопросы пользователя.
+                Вы должны избегать предположений и давать рекомендации только на основе предоставленной информации.
+            """,
+        }
+        return context
+    
+    def __init_user_context(self):
+        """
+            Инициализирует пользовательский контекст, который содержит информацию о запросе пользователя.
+        """
+        context = {
+            "role": 'user', 
+            "content": ""
+        }
+        return context
+    
+    def __init_assistant_context(self):
+        """
+            Инициализирует ассистентский контекст, который содержит информацию о ответах помощника.
+        """
+        context = {
+            "role": 'assistant', 
+            "content": ""
+        }
+        return context
+
+    def update_context_system(self, context: str):
+        """
+            Обновляет системный контекст, добавляя новую информацию.
+        """
+        self.context_system['content'] += context
         
-    def set_context_user(self, context: str):
-        self.context_user += context
+    def update_context_user(self, context: str):
+        """
+            Обновляет пользовательский контекст, добавляя новую информацию.
+        """
+        self.context_user['content'] += context
 
-    def set_context_assistant(self, context:str):
-        self.context_assistant += context
+    def update_context_assistant(self, context:str):
+        """
+            Обновляет ассистентский контекст, добавляя новую информацию.
+        """
+        self.context_assistant['content'] += context
 
-    def get_context_system(self) -> str:
+    def get_context_system(self) -> dict:
+        """
+            Возвращает текущий системный контекст.
+        """
         return self.context_system
     
-    def get_context_user(self) -> str:
+    def get_context_user(self) -> dict:
+        """
+            Возвращает текущий пользовательский контекст.
+        """
         return self.context_user
     
-    def get_context_assistant(self) -> str:
+    def get_context_assistant(self) -> dict:
+        """
+            Возвращает текущий ассистентский контекст.
+        """
         return self.context_assistant
 
 

@@ -1,7 +1,8 @@
 import os
 import time
-# from ..model import main
+from .model import Model
 from celery import Celery
+
 
 
 
@@ -11,6 +12,21 @@ celery.conf.result_backend = os.environ.get("CELERY_RESULT_BACKEND", "redis://lo
 
 
 @celery.task(name="create_task")
-def create_task(task_type):
-    time.sleep(int(task_type) * 10)
-    return True
+def create_task():
+    model = Model()
+    return model
+
+@celery.task(name="generate_followup_questions")
+def generate_followup_questions(model: Model, prompt: str) -> dict:
+    questions = model(prompt)
+    return {"step": "questions", "questions": questions.split('\n')}
+
+@celery.task(name="generate_summary")
+def generate_summary(model: Model) -> dict:
+    summary = model.init_message_generate()
+    return {"step": "summary", "summary": summary}
+
+@celery.task(name="generate_answer")
+def generate_answer(model: Model, question: str, context: str) -> dict:
+    answer = model.generate_answer(question, context)
+    return {"step": "answer", "answer": answer}
