@@ -23,17 +23,18 @@ class Model(Connect_LLM, Embedding, ContextManager):
         Инициализируем соединение с API LLM
         """
 
-    def generate_answer_openai(self, question: str, context: str, max_tokens=150):
-        prompt = f"Контекст:\n{context}\n\nВопрос: {question}\nОтвет:"
+    def generate_answer_openai(self, question: str):
+        # prompt = f"""Контекст:\n{
+        #     self.context_manager.get_context_user(self.session_id)
+        #     }\n\nВопрос: {question}\nОтвет:"""
 
         try:
             response = self.model_llm.ChatCompletion.create(
                 model=self.model_name,
                 messages=[
                     self.context_manager.get_context_system(self.session_id),
-                    self.context_manager.get_context_user(self.session_id),
+                    question,
                 ],
-                max_tokens=max_tokens,
                 temperature=0.7,
                 top_p=0.95,
                 n=1,
@@ -44,7 +45,7 @@ class Model(Connect_LLM, Embedding, ContextManager):
             answer = response.choices[0].message.content.strip()
             return answer
         except Exception as e:
-            return f"[Ошибка]: {str(e)}"
+            raise e
 
     def generate_summary() -> dict:
         """ """

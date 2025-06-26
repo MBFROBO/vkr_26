@@ -3,20 +3,22 @@ from typing import Annotated
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from .session import Session
+from .session import session_object
 from .worker import (
     create_task,
+    start_chat,
     generate_answer,
     generate_summary,
     generate_followup_questions,
 )
+from celery.result import AsyncResult
 
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="project/static"), name="static")
 templates = Jinja2Templates(directory="project/templates")
 
-session_object = Session()
+
 
 
 @app.get("/")
@@ -37,22 +39,23 @@ async def create_session():
     ```
 
     """
-    session_id = session_object.create_session(create_task.delay())
+    session_id = session_object.create_session(create_task.delay().result)
     return JSONResponse({"session_id": session_id})
 
 
-@app.get("/chat/start/{session_id}", status_code=200)
+@app.post("/chat/start/{session_id}", status_code=200)
 async def func_start_chat(session_id: str, request: Request):
     """
     Начинаем чат с пользователем по его UUID сессии
     """
-    return start_chat.delay(session_id=session_id)
+    task = start_chat.delay(session_id)
+    return {"type":"task", "message": task.id}
 
 
 @app.post("/chat/send/{session_id}", status_code=200)
 async def func_chat(session_id: str, question: Annotated[str | None, Form()] = None):
     """
-    Отправляем сообщение в чат с пользователем по его UUID сессии
+        Отправляем сообщение в чат с пользователем по его UUID сессии
     """
     return JSONResponse({"message": "Chat message sent"})
 
@@ -74,4 +77,28 @@ async def delete_session(session_id: Annotated[str | None, Header()] = None):
 
 @app.get("/tasks/{task_id}")
 async def get_status(task_id):
-    return JSONResponse(task_id)
+    task_result = AsyncResult(task_id)
+    if task_result.state == "PENDING":
+        message = {"status": "pending", 
+                   "task_id": task_id}
+        
+    elif task_result.state == "SUCCESS":
+        message = {
+            "status": "success",
+            "task_id": task_id,
+            "content": str(task_result.result["content"]),
+        }
+    elif task_result.state == "FAILURE":
+        message = {
+            "status": "failure",
+            "task_id": task_id,
+            "error": str(task_result.result),
+        }
+    else:
+        message = {
+            "status": "unknown",
+            "task_id": task_id,
+            "result": str(task_result.result),
+        }
+
+    return JSONResponse(message)

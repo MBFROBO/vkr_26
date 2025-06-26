@@ -3,11 +3,12 @@ from fastapi.testclient import TestClient
 
 import pytest
 
-
 @pytest.fixture(scope="module")
 def test_app():
     client = TestClient(app)
     yield client
+
+
 
 
 """
@@ -23,16 +24,23 @@ def test_app():
         8. Получение ответа от ассистента
 """
 
+@pytest.fixture(scope="module")
+def create_session(test_app):
 
-def test_create_session(test_app):
     response = test_app.get("/create_session")
+    print(response.json())
     assert response.status_code == 200
     assert "session_id" in response.json()
     assert isinstance(response.json()["session_id"], str)
 
+    return response.json()["session_id"]
 
-def test_create_chat(test_app):
-    response = test_app.post("/create_chat", json={"session_id": "test_session"})
+
+
+def test_create_chat(test_app, create_session):
+
+    response = test_app.post(f"/chat/start/{create_session}")
     assert response.status_code == 200
-    assert "chat_id" in response.json()
-    assert isinstance(response.json()["chat_id"], str)
+    assert "type" in response.json()
+    print(response.json())
+    # assert isinstance(response.json()["chat_id"], str)

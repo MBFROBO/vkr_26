@@ -21,9 +21,15 @@ class Session:
         k, v = SessionData(session_id=_session, task = model).get_vals
         self.__sessions[k] = v
         return _session
+    
+    def get_session(self, session: str) -> object | None:
+        return self.__sessions.get(session, None)
 
     def delete_session(self, session):
         self.__sessions.pop(session, None)
 
     def get_sessions_list(self) -> list:
         return list(self.__sessions.items())
+
+
+session_object = Session()

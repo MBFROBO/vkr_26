@@ -1,4 +1,5 @@
-from .main import Session
+from .main import Session, session_object
 __all__ = [
-    'Session'
+    'Session',
+    'session_object'
 ]
