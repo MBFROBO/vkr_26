@@ -5,10 +5,12 @@ import pytest
 
 session_id = None
 
+
 @pytest.fixture(scope="module")
 def test_app():
     client = TestClient(app)
     yield client  # testing happens here
+
 
 def test_create_session(test_app):
     global session_id

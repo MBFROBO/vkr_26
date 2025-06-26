@@ -1,6 +1,6 @@
 version: 1.0
 
 LLM_model:
-    model: "qwen/qwen3-30b-a3b:free"
+    model: "qwen/qwen-2.5-coder-32b-instruct:free"
     url: "https://openrouter.ai/api/v1"
-    api_key: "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"
+    api_key: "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"

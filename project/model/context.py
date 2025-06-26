@@ -1,21 +1,21 @@
-
 class ContextTemplate:
     """
     Создает контекст для сессии, который включает в себя системный, пользовательский и ассистентский контексты.
     Контекст используется для хранения информации, которая может быть полезна в процессе взаимодействия с пользователем.
     """
+
     def __init__(self, session):
         self.session = session
         self.context_system = self.__init_system_context()
-        self.context_user =  self.__init_user_context()
+        self.context_user = self.__init_user_context()
         self.context_assistant = self.__init_assistant_context()
 
     def __init_system_context(self):
         """
-            Инициализирует системный контекст, который содержит инструкции для помощника.
+        Инициализирует системный контекст, который содержит инструкции для помощника.
         """
         context = {
-            "role": 'system', 
+            "role": "system",
             "content": """
                 Вы - помощник бизнес-аналитик. Ваша задача - определить проблему, которую хочет решить пользователь.
                 Вы должны задавать 3 или уточняющих вопроса, чтобы понять контекст и потребности пользователя.
@@ -24,60 +24,54 @@ class ContextTemplate:
             """,
         }
         return context
-    
+
     def __init_user_context(self):
         """
-            Инициализирует пользовательский контекст, который содержит информацию о запросе пользователя.
+        Инициализирует пользовательский контекст, который содержит информацию о запросе пользователя.
         """
-        context = {
-            "role": 'user', 
-            "content": ""
-        }
+        context = {"role": "user", "content": ""}
         return context
-    
+
     def __init_assistant_context(self):
         """
-            Инициализирует ассистентский контекст, который содержит информацию о ответах помощника.
+        Инициализирует ассистентский контекст, который содержит информацию о ответах помощника.
         """
-        context = {
-            "role": 'assistant', 
-            "content": ""
-        }
+        context = {"role": "assistant", "content": ""}
         return context
 
     def update_context_system(self, context: str):
         """
-            Обновляет системный контекст, добавляя новую информацию.
+        Обновляет системный контекст, добавляя новую информацию.
         """
-        self.context_system['content'] += context
-        
+        self.context_system["content"] += context
+
     def update_context_user(self, context: str):
         """
-            Обновляет пользовательский контекст, добавляя новую информацию.
+        Обновляет пользовательский контекст, добавляя новую информацию.
         """
-        self.context_user['content'] += context
+        self.context_user["content"] += context
 
-    def update_context_assistant(self, context:str):
+    def update_context_assistant(self, context: str):
         """
-            Обновляет ассистентский контекст, добавляя новую информацию.
+        Обновляет ассистентский контекст, добавляя новую информацию.
         """
-        self.context_assistant['content'] += context
+        self.context_assistant["content"] += context
 
     def get_context_system(self) -> dict:
         """
-            Возвращает текущий системный контекст.
+        Возвращает текущий системный контекст.
         """
         return self.context_system
-    
+
     def get_context_user(self) -> dict:
         """
-            Возвращает текущий пользовательский контекст.
+        Возвращает текущий пользовательский контекст.
         """
         return self.context_user
-    
+
     def get_context_assistant(self) -> dict:
         """
-            Возвращает текущий ассистентский контекст.
+        Возвращает текущий ассистентский контекст.
         """
         return self.context_assistant
 
@@ -86,6 +80,7 @@ class ContextManager:
     """
     Менеджер контекста, который управляет созданием и удалением контекстов для сессий.
     """
+
     def __init__(self):
         self.contexts = {}
 
@@ -97,6 +92,18 @@ class ContextManager:
     def delete_context(self, session_id: str):
         if session_id in self.contexts:
             del self.contexts[session_id]
-    
+
     def get_context(self, session_id: str) -> ContextTemplate:
         return self.contexts.get(session_id, None)
+
+    def get_context_system(self, session_id: str) -> dict:
+        context = self.get_context(session_id)
+        if context:
+            return context.get_context_system()
+        return None
+
+    def get_context_user(self, session_id: str) -> dict:
+        context = self.get_context(session_id)
+        if context:
+            return context.get_context_user()
+        return None

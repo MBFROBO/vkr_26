@@ -1,8 +1,10 @@
 import json
 import numpy as np
 import torch
+
 from typing import List, Tuple, Dict
 from sentence_transformers import SentenceTransformer, util
+from pathlib import Path
 from .settings import CHUNCKS_PATH, EMBEDDINGS_PATH
 
 
@@ -24,12 +26,16 @@ class Embedding:
         Загружает чанки и эмбеддинги из файлов.
         """
         chunks = []
-        with open(chunks_path, "r", encoding="utf-8") as f:
+        with open(
+            Path(__file__).parent.absolute() / chunks_path, "r", encoding="utf-8"
+        ) as f:
             for line in f:
                 chunks.append(json.loads(line))
 
         embeddings = []
-        with open(embeddings_path, "r", encoding="utf-8") as f:
+        with open(
+            Path(__file__).parent.absolute() / embeddings_path, "r", encoding="utf-8"
+        ) as f:
             for line in f:
                 embeddings.append(json.loads(line)["embedding"])
 
