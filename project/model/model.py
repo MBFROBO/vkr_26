@@ -1,48 +1,65 @@
-import torch
 from .connect import Connect_LLM
-from .emb import Embedding
-from .context import ContextManager
-from transformers import AutoTokenizer
+# from .emb import Embedding
+from .context import ContextManager, ContextTemplate
+from .settings import MODEL_NAME
+# from transformers import AutoTokenizer
 
 
-class Model(Connect_LLM, Embedding, ContextManager):
+class Model(Connect_LLM, ContextManager):
     """Класс для работы с моделью LLM для генерации ответов на вопросы по контексту."""
 
     def __init__(self, session_id: str = None):
-        self.tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
-        self.model_llm = Connect_LLM()
+        # self.tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+        self.model_llm = Connect_LLM()._connect()
+        self.model_name = MODEL_NAME
 
-        emb = Embedding()
-        self.chunks, self.embeddings = emb.chunks, emb.embeddings
+        # emb = Embedding()
+        # self.chunks, self.embeddings = emb.chunks, emb.embeddings
 
-        self.context_manager = ContextManager()
+        self.context_manager: ContextTemplate = ContextManager().create_context(
+            session_id
+        )
         self.session_id = session_id
 
     def model_init(self):
         """
         Инициализируем соединение с API LLM
         """
+        pass
 
-    def generate_answer_openai(self, question: str):
-        # prompt = f"""Контекст:\n{
-        #     self.context_manager.get_context_user(self.session_id)
-        #     }\n\nВопрос: {question}\nОтвет:"""
-
+    def pipeline(self, question: str) -> str:
+        """
+        Основной метод для генерации ответа на вопрос с использованием контекста.
+        """
         try:
-            response = self.model_llm.ChatCompletion.create(
+            prompt = self.context_manager.get_context_user()["content"] + question
+        except KeyError:
+            raise KeyError(
+                "Контекст пользователя не найден. Убедитесь, что сессия и контекст инициализированы."
+            )
+        return self.generate_answer_openai(prompt)
+
+
+    def generate_answer_openai(self, prompt: dict):
+        try:
+            response = self.model_llm.chat.completions.create(
                 model=self.model_name,
                 messages=[
-                    self.context_manager.get_context_system(self.session_id),
-                    question,
+                    # self.context_manager.get_context_system(),
+                    # prompt,
+                    {
+                        "role": "system",
+                        "content": self.context_manager.get_context_system()["content"],
+                    },
+                    {"role": "user", "content": prompt},
                 ],
                 temperature=0.7,
-                top_p=0.95,
-                n=1,
-                stop=None,
-                presence_penalty=0.0,
-                frequency_penalty=0.0,
             )
             answer = response.choices[0].message.content.strip()
+
+            self.context_manager.update_context_system(prompt)
+            self.context_manager.update_context_system(answer)
+
             return answer
         except Exception as e:
             raise e
@@ -70,9 +87,3 @@ class Model(Connect_LLM, Embedding, ContextManager):
         }
 
         return prompt
-
-    def generate_answer(self, question: str, context: str, max_new_tokens=500) -> str:
-        """
-        Генерирует ответ на вопрос с использованием контекста.
-        """
-        return self.generate_answer_local(question, context, max_new_tokens)

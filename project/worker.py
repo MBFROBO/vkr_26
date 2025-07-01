@@ -1,14 +1,13 @@
-import os
+import os, re
 from .model import Model
 from .session import session_object
 from celery import Celery
 
 
-
 celery = Celery(__name__)
-celery.conf.broker_url = os.environ.get("CELERY_BROKER_URL", "redis://localhost:6379")
+celery.conf.broker_url = os.environ.get("CELERY_BROKER_URL", "redis://localhost:6379/0")
 celery.conf.result_backend = os.environ.get(
-    "CELERY_RESULT_BACKEND", "redis://localhost:6379"
+    "CELERY_RESULT_BACKEND", "redis://localhost:6379/1"
 )
 
 """
@@ -25,11 +24,19 @@ celery.conf.result_backend = os.environ.get(
     8. Получение ответа от ассистента
 """
 
+def extract_questions_dict(text: str) -> dict:
+    pattern = r"(\d+)\.\s*(.*?)(?=\d+\.|$)"
+    matches = re.findall(pattern, text, re.DOTALL)
+    return {
+        f"question_{int(num)}": re.sub(r'["\n]+', " ", txt).strip()
+        for num, txt in matches
+    }
 
 @celery.task(name="create_task")
 def create_task():
     model = Model()
-    return model
+    session_id = session_object.create_session(model)
+    return {"session_id": str(session_id)}
 
 
 @celery.task(name="start_chat")
@@ -45,21 +52,24 @@ def start_chat(session_id: str) -> dict:
 
 
 @celery.task(name="generate_followup_questions")
-def generate_followup_questions(model: Model, prompt: str) -> dict:
-    questions: str = model(prompt)
-    return {
-        "type": "leading_questions",
-        "content": {f"question_{k}": v for k, v in enumerate(questions.split("\n"))},
-    }
+def generate_followup_questions(session_id: str, prompt: str) -> dict:
+    questions = session_object.get_session(session_id).pipeline(prompt)
+    return extract_questions_dict(questions)
 
 
 @celery.task(name="generate_summary")
-def generate_summary(model: Model) -> dict:
-    summary = model.init_message_generate()
+def generate_summary(session_id: str, summirize_prompt: str) -> dict:
+    summary = session_object.get_session(session_id).pipeline(summirize_prompt)
     return {"type": "summary", "content": summary}
 
 
 @celery.task(name="generate_answer")
-def generate_answer(model: Model, question: str, context: str) -> dict:
-    answer = model.generate_answer(question, context)
+def generate_answer(session_id: str, prompt: str) -> dict:
+    answer = session_object.get_session(session_id).pipeline(prompt)
     return {"type": "answer", "content": answer}
+
+
+@celery.task(name="generate_result")
+def generate_result(session_id: str, result_prompt: str) -> dict:
+    reslut = session_object.get_session(session_id).pipeline(result_prompt)
+    return {"type": "summary", "content": reslut}

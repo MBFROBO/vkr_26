@@ -1,3 +1,5 @@
+import asyncio
+
 from fastapi import Body, FastAPI, Form, Request, Header
 from typing import Annotated
 from fastapi.responses import JSONResponse
@@ -10,14 +12,34 @@ from .worker import (
     generate_answer,
     generate_summary,
     generate_followup_questions,
+    generate_result,
+    celery
 )
-from celery.result import AsyncResult
 
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="project/static"), name="static")
 templates = Jinja2Templates(directory="project/templates")
 
+
+async def wait_for_result(task_id: str, timeout: int = 30, poll_interval: int = 1):
+    """
+    Ожидаем завершения задачи Celery с таймаутом и периодическим опросом.
+    Если задача не завершена в течение таймаута, выбрасываем исключение TimeoutError
+    """
+    result = celery.AsyncResult(task_id)
+
+    elapsed = 0
+    while not result.ready():
+        await asyncio.sleep(poll_interval)
+        elapsed += poll_interval
+        if elapsed >= timeout:
+            raise TimeoutError("Задача не завершена за отведённое время")
+
+    if result.failed():
+        raise Exception(f"Ошибка выполнения задачи: {result.result}")
+
+    return result.result
 
 
 
@@ -26,7 +48,7 @@ async def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
 
-@app.get("/create_session", status_code=200)
+@app.post("/create_session", status_code=200)
 async def create_session():
     """
     Создаём новую сессию и возвращаем её UUID
@@ -39,8 +61,14 @@ async def create_session():
     ```
 
     """
-    session_id = session_object.create_session(create_task.delay().result)
-    return JSONResponse({"session_id": session_id})
+    task_id = create_task.delay().id
+    try:
+        result = await wait_for_result(task_id, poll_interval=1)
+    except TimeoutError as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    except Exception as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    return JSONResponse(result)
 
 
 @app.post("/chat/start/{session_id}", status_code=200)
@@ -48,9 +76,28 @@ async def func_start_chat(session_id: str, request: Request):
     """
     Начинаем чат с пользователем по его UUID сессии
     """
-    task = start_chat.delay(session_id)
-    return {"type":"task", "message": task.id}
+    task_id = start_chat.delay(session_id).id
+    try:
+        result = await wait_for_result(task_id)
+    except TimeoutError as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    except Exception as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    
+    return {"type":"task", "message": result}
 
+@app.post("/chat/leading_questions/{session_id}", status_code=200)
+async def func_leading_questions(
+    session_id: str, 
+    prompt: Annotated[str | None, Form()] = None
+):
+    """
+        Генерируем наводящие вопросы для пользователя по его UUID сессии
+    """
+
+    task_id = generate_followup_questions.delay(session_id, prompt).id
+
+    return {"type": "task", "id": task_id}
 
 @app.post("/chat/send/{session_id}", status_code=200)
 async def func_chat(session_id: str, question: Annotated[str | None, Form()] = None):
@@ -59,9 +106,51 @@ async def func_chat(session_id: str, question: Annotated[str | None, Form()] = N
     """
     return JSONResponse({"message": "Chat message sent"})
 
+@app.post("/chat/answers_for_questions/{session_id}", status_code=200)
+async def answ_for_questions(
+    session_id: str, 
+    answer_1: Annotated[str | None, Form()] = None,
+    answer_2: Annotated[str | None, Form()] = None,
+    answer_3: Annotated[str | None, Form()] = None
+):
+    """
+        Отправляем ответ на наводящие вопросы по UUID сессии
+    """
+    answers = f"""
+    1. {answer_1}
+    2. {answer_2}
+    3. {answer_3}
+    """
 
-@app.delete("/delete_session", status_code=200)
-async def delete_session(session_id: Annotated[str | None, Header()] = None):
+    task_id = generate_answer.delay(session_id, answers).id
+
+    return {"type": "task", "id": task_id}
+
+@app.post("/chat/summary/{session_id}", status_code=200)
+async def generate_summary_task(session_id: str):
+    """Генерируем саммари по UUID сессии"""
+
+    prompt = """Суммаризируй весь диалог с user и дай выжимку для решения задачи пользователя
+    В конце задай вопрос: подтверждаете ли вы данное резюме или продолжим диалог?"""
+
+    task_id = generate_summary.delay(session_id, prompt).id
+
+    return {"type": "task", "id": task_id}
+
+@app.post("/chat/result/{session_id}", status_code=200)
+async def generate_result_message(session_id: str):
+    """
+    Генерируем ответ ассистента по UUID сессии
+    """
+    prompt = """Сгенерируй ответ ассистента на основе саммари и наводящих вопросов
+    Ответ должен быть в формате JSON, где ключи - это вопросы, а значения - ответы"""
+
+    task_id = generate_result.delay(session_id, prompt).id
+
+    return {"type": "task", "id": task_id}
+
+@app.delete("/delete_session/{session_id}", status_code=200)
+async def delete_session(session_id: str):
     """
     Завершаем сессию по её UUID
     Example:
@@ -77,7 +166,8 @@ async def delete_session(session_id: Annotated[str | None, Header()] = None):
 
 @app.get("/tasks/{task_id}")
 async def get_status(task_id):
-    task_result = AsyncResult(task_id)
+    task_result = celery.AsyncResult(task_id)
+
     if task_result.state == "PENDING":
         message = {"status": "pending", 
                    "task_id": task_id}
@@ -86,7 +176,7 @@ async def get_status(task_id):
         message = {
             "status": "success",
             "task_id": task_id,
-            "content": str(task_result.result["content"]),
+            "content": str(task_result.result),
         }
     elif task_result.state == "FAILURE":
         message = {

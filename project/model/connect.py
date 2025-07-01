@@ -8,7 +8,7 @@ class Connect_LLM:
     """
 
     def __init__(self):
-        return self._connect()
+        pass
 
     def _connect(self):
         """
@@ -16,8 +16,8 @@ class Connect_LLM:
         """
         try:
             client = OpenAI(
-                base_url=MODEL_URL,
-                api_key=MODEL_API_KEY,
+                base_url = MODEL_URL,
+                api_key=  MODEL_API_KEY,
             )
         except Exception as e:
             print(f"Ошибка подключения к модели: {e}")

@@ -1,5 +1,6 @@
 from uuid import uuid4
 from dataclasses import dataclass
+from project.model import Model
 
 
 @dataclass
@@ -22,7 +23,10 @@ class Session:
         self.__sessions[k] = v
         return _session
     
-    def get_session(self, session: str) -> object | None:
+    def get_session(self, session: str) -> Model | None:
+        """
+        Получаем сессию по UUID.
+        """
         return self.__sessions.get(session, None)
 
     def delete_session(self, session):

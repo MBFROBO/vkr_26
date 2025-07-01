@@ -43,19 +43,19 @@ class ContextTemplate:
         """
         Обновляет системный контекст, добавляя новую информацию.
         """
-        self.context_system["content"] += context
+        self.context_system["content"] += (context + "\n")
 
     def update_context_user(self, context: str):
         """
         Обновляет пользовательский контекст, добавляя новую информацию.
         """
-        self.context_user["content"] += context
+        self.context_user["content"] += (context + "\n")
 
     def update_context_assistant(self, context: str):
         """
         Обновляет ассистентский контекст, добавляя новую информацию.
         """
-        self.context_assistant["content"] += context
+        self.context_assistant["content"] += (context + "\n")
 
     def get_context_system(self) -> dict:
         """
@@ -96,14 +96,15 @@ class ContextManager:
     def get_context(self, session_id: str) -> ContextTemplate:
         return self.contexts.get(session_id, None)
 
-    def get_context_system(self, session_id: str) -> dict:
-        context = self.get_context(session_id)
-        if context:
-            return context.get_context_system()
-        return None
+    # def get_context_system(self, session_id: str) -> dict:
+    #     context = self.get_context(session_id)
+    #     if context:
+    #         return context.get_context_system()
+    #     return None
+    
 
-    def get_context_user(self, session_id: str) -> dict:
-        context = self.get_context(session_id)
-        if context:
-            return context.get_context_user()
-        return None
+    # def get_context_user(self, session_id: str) -> dict:
+    #     context = self.get_context(session_id)
+    #     if context:
+    #         return context.get_context_user()
+    #     return None

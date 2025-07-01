@@ -8,6 +8,14 @@ def model():
     return Model()
 
 
+@pytest.fixture
+def prompt():
+    return """
+        Я хочу решить задачу связи процессов google drive и yandex tracker. 
+        Какие варианты ты можешь мне предложить?
+    """
+
+
 def test_model_initialization(model):
     """Test the initialization of the Model class."""
     assert model is not None
@@ -16,5 +24,6 @@ def test_model_initialization(model):
     assert model.embedding is not None
 
 
-def test_model_get_context(model):
+def test_model_response(model, prompt):
     """Test getting the context from the Model class."""
+    response = model.get_context(prompt)
