@@ -22,7 +22,7 @@ def create_session(test_app):
 
 
 @pytest.fixture(autouse=True)
-def enable_eager_tasks(app):
+def enable_eager_tasks(test_app):
     """Make sure tasks are executed eagerly in tests."""
     from project.worker import celery  
 

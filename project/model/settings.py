@@ -9,6 +9,7 @@ with open(Path(__file__).parent.absolute() / Path("config.yaml"), "r") as f:
 
 CHUNCKS_PATH = "data/chunks_google_drive.jsonl"
 EMBEDDINGS_PATH = "embeddings/embeddings_google_drive.jsonl"
+EMBEDDINGS_OPENAI_PATH = "embeddings/embeddings_google_drive_openai.jsonl"
 
 MODEL_NAME = confs["LLM_model"]["model"]
 MODEL_URL = confs["LLM_model"]["url"]
