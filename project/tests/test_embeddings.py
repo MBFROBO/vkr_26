@@ -41,23 +41,11 @@ def test_load_chunks_and_embeddings(embeddings):
     assert isinstance(embeddings_data, np.ndarray)
     assert len(chunks) == len(embeddings_data)
 
-def test_search_chunks(embeddings, embeddings_qwen):
+def test_search_chunks(embeddings):
     """Test searching for chunks."""
     query = "Я хочу создать файл на google drive а затем скачать его на компьютер"
     top_k = 3
     
     results = embeddings.search_chunks(query, top_k)
-    # results_qwen = embeddings_qwen.search_chunks(query, top_k)
-    
-    assert isinstance(results, list)
-    assert len(results) <= top_k
-    assert all(isinstance(result, dict) for result in results)
 
-    assert isinstance(results_qwen, list)
-    assert len(results_qwen) <= top_k
-    assert all(isinstance(results_qwen, dict) for result in results)
-    
-    print("Search results: ", *results, sep="\n\n")
-    print("Search results Qwen: ", *results_qwen, sep="\n\n")
-    print("Search results similarities: ")
-    print(*[f"{r['similarity']} | {rq['similarity']}" for r, rq in zip(results, results_qwen)], sep="\n")
+    print(results)

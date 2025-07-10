@@ -16,11 +16,9 @@ services:
 
     embeddings_server:
         # build: embedding_model/
-        image: anikdote/ai_agent-worker-embeddings
+        image: anikdote/ai_agent-worker-embeddings:latest
         ports:
             - 8005:9010
-        volumes:
-            - ./:/usr/src/app/
 
     worker:
         build: .
