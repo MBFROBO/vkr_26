@@ -4,3 +4,4 @@ LLM_model:
     model: "qwen/qwen-2.5-coder-32b-instruct:free"
     url: "https://openrouter.ai/api/v1"
     api_key: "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"
+    embeddings_api_key: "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"

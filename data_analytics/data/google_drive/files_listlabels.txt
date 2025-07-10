@@ -1,0 +1,439 @@
+Method: files.listLabels  |  Google Drive  |  Google for Developers
+Перейти к основному контенту
+Google
+Workspace
+Главная
+Google Drive
+Все продукты
+Приложения Google Workspace
+Консоль администратора
+Облачный поиск
+Gmail
+Google Calendar
+Google Chat
+Google Classroom
+Google Docs
+Google Drive
+,
+Google Forms
+Google Keep
+Гугл встречи
+Google Sheets
+Google Sites
+Google Slides
+Гугл Задачи
+Google Сейф
+Расширяйте, автоматизируйте и делитесь
+Дополнения
+Apps Script
+Приложения для чата
+Приложения для Диска
+Торговая площадка
+Ресурсы
+Инструменты
+Консоль администратора
+Панель управления скриптами приложений
+Консоль Google Cloud
+Проводник API
+Создатель карточек
+Обучение и поддержка
+С чего начать
+Кодлабы
+Поддержка для разработчиков
+Обновления
+Блог
+Превью разработчиков
+Новости
+X (Твиттер)
+YouTube
+/
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Polski
+Português – Brasil
+Tiếng Việt
+Türkçe
+Русский
+עברית
+العربيّة
+فارسی
+हिंदी
+বাংলা
+ภาษาไทย
+中文 – 简体
+中文 – 繁體
+日本語
+한국어
+Войти
+Google Drive
+Обзор
+Руководства
+Справочные материалы
+Примеры
+Поддержка
+Google
+Workspace
+Главная
+Google Drive
+Обзор
+Руководства
+Справочные материалы
+Примеры
+Поддержка
+Все продукты
+Ещё
+Ресурсы
+Ещё
+API Диска
+v3
+Резюме ресурса
+Ресурсы REST
+о
+Обзорget
+предложения доступа
+Обзорgetlistрешать
+Программы
+Обзорgetlist
+изменения
+ОбзорgetStartPageTokenlistсмотреть
+каналы
+Обзоростановка
+Комментарии
+Обзорcreateудалитьgetlistupdate
+диски
+ОбзорcreateудалитьgetСпрятатьlistпоказыватьupdate
+файлы
+Обзоркопироватьcreateудалитьскачатьпустая корзинаэкспортгенерировать идентификаторыgetlistlistLabelsизменить меткиupdateсмотреть
+operations
+Обзорget
+разрешения
+Обзорcreateудалитьgetlistupdate
+ответы
+Обзорcreateудалитьgetlistupdate
+ревизии
+Обзорудалитьgetlistupdate
+Тип контента
+ЭтикеткаПользователь
+v2
+Резюме ресурса
+Ресурсы REST
+о
+Обзорget
+Программы
+Обзорgetlist
+изменения
+ОбзорgetgetStartPageTokenlistсмотреть
+каналы
+Обзоростановка
+дети
+Обзорудалитьgetвставлятьlist
+Комментарии
+Обзорудалитьgetвставлятьlistpatchupdate
+диски
+ОбзорудалитьgetСпрятатьвставлятьlistпоказыватьupdate
+файлы
+Обзоркопироватьудалитьпустая корзинаэкспортгенерировать идентификаторыgetвставлятьlistlistLabelsизменить меткиpatchтрогатьмусорвычищатьupdateсмотреть
+родители
+Обзорудалитьgetвставлятьlist
+разрешения
+ОбзорудалитьgetgetIdForEmailвставлятьlistpatchupdate
+properties
+Обзорудалитьgetвставлятьlistpatchupdate
+ответы
+Обзорудалитьgetвставлятьlistpatchupdate
+ревизии
+Обзорудалитьgetlistpatchupdate
+Тип контента
+ЭтикеткаModifiedDateBehaviorProjectionПользовательВидимость
+Параметры запроса
+Поддерживаемые типы MIME
+Клиентские библиотеки
+Условия и операторы поисковых запросов
+Экспорт типов MIME
+Роли и разрешения
+Классификаторы регионов
+Различия между общим диском и Моим диском
+Лимиты на использование
+API действий на Диске
+v2
+Резюме ресурса
+Ресурсы REST
+активность
+Обзор
+ОбзорDriveActivityДействиеДействиеДетальАктерАдминистраторАнонимный ПользовательПриложениеСсылкаапплиедлейбелчанжеКомментарийСоздаватьDataLeakPreventionChangeУдалитьДоменDriveDriveItemDriveItemReferenceDriveReferenceРедактироватьФайлКомментарийГруппаОлицетворениеПереехатьВладелецРазрешениеИзменитьПереименоватьВосстановитьНастройкиИзменитьСистемное событиеЦельцелевая ссылкаTimeRangeПользовательУстаревшие элементыquery
+Клиентские библиотеки
+БраузерGo
+Java
+Основная библиотекаAPI-библиотека
+.NET
+Основная библиотекаAPI-библиотекаNode.jsPHP
+Python
+Основная библиотекаAPI-библиотекаRuby
+Скачивание клиентских библиотек
+API ярлыков дисков
+v2
+Резюме ресурса
+Ресурсы REST
+этикетки
+ОбзорcreateудалитьдельтазапрещатьвключитьgetlistpublishupdateLabelCopyModeобновление разрешений, обновление разрешений
+этикетки.замки
+Обзорlist
+labels.permissions
+ОбзорbatchDeletebatchUpdatecreateудалитьlist
+labels.revisions
+Обзоробновление разрешений, обновление разрешений
+labels.revisions.locks
+Обзорlist
+labels.revisions.permissions
+ОбзорbatchDeletebatchUpdatecreateудалитьlist
+пределы
+ОбзорgetLabel
+users
+Обзорполучитьвозможности
+Тип контента
+BatchUpdateLabelPermissionsResponseLabelViewЛистлабеллокксреспонсеЛистлабелпермишнсреспонсеУправление записью
+v2beta
+Резюме ресурса
+Ресурсы REST
+этикетки
+ОбзорcreateудалитьдельтазапрещатьвключитьgetlistpublishupdateLabelCopyModeобновление разрешений, обновление разрешений
+этикетки.замки
+Обзорlist
+labels.permissions
+ОбзорbatchDeletebatchUpdatecreateудалитьlist
+labels.revisions
+Обзоробновление разрешений, обновление разрешений
+labels.revisions.locks
+Обзорlist
+labels.revisions.permissions
+ОбзорbatchDeletebatchUpdatecreateудалитьlist
+пределы
+ОбзорgetLabel
+users
+Обзорполучитьвозможности
+Тип контента
+BatchUpdateLabelPermissionsResponseLabelViewЛистлабеллокксреспонсеЛистлабелпермишнсреспонсеУправление записью
+Клиентские библиотеки
+БраузерGo
+Java
+Основная библиотека
+.NET
+Основная библиотека
+Python
+Основная библиотекаAPI-библиотека
+Лимиты на использование
+API выбора Google
+Резюме
+Классы
+DocsUploadView,Доксуплоадвиев
+Обзор
+Методы
+setIncludeFolderssetParent
+ДокументыВью, ДокументыВью
+Обзор
+Конструкторы
+(конструктор)
+Методы
+setEnableDrivessetFileIdssetIncludeFolderssetModesetOwnedByMesetParentsetSelectFolderEnabledsetStarred
+Сборщик, Сборщик
+Обзор
+Методы
+распоряжатьсявиденустановить обратный вызовsetRelayUrlsetVisible
+Пикербилдер, Пикербилдер
+Обзор
+Методы
+добавитьвиевдобавитьвиевгруппустроитьотключить функциювключить функциюgetRelayUrlполучить названиескрытьTitleBarisFeatureEnabledsetAppIdустановить обратный вызовsetDeveloperKeysetDocumentsetLocalesetMaxItemssetOAuthTokensetOriginsetRelayUrlsetSelectableMimeTypessetSizesetTitletoUri
+идентификатор ресурса
+Обзор
+Методы
+generate
+Открыть
+Обзор
+Методы
+получить идентификаторgetLabelsetLabelsetMimeTypessetQuery
+Группа просмотра, группа просмотра
+Обзор
+Конструкторы
+(конструктор)
+Методы
+добавить меткудобавитьвиевдобавитьвиевгруппу
+Перечисления
+Действие
+Обзор
+Члены
+ОТМЕНАВЫБРАНОШИБКА
+Аудитория
+Обзор
+Члены
+ОГРАНИЧЕНОDOMAIN_PUBLICОБЩЕСТВЕННЫЙOWNER_ONLY
+DocsViewMode,Доксвиевмоде
+Обзор
+Члены
+СЕТКАСПИСОК
+Документ
+Обзор
+Члены
+ADDRESS_LINESАУДИТОРИЯОПИСАНИЕПРОДОЛЖИТЕЛЬНОСТЬEMBEDDABLE_URLICON_URLЯ БЫIS_NEWLAST_EDITED_UTCШИРОТАДОЛГОТАMIME_TYPEИМЯNUM_CHILDRENPARENT_IDPHONE_NUMBERSREAD_ONLYSERVICE_IDМИНИАТЮРЫТИПURLВЕРСИЯ
+Особенность
+Обзор
+Члены
+ТОЛЬКО MINE_ONLYMULTISELECT_ENABLEDNAV_HIDDENSIMPLE_UPLOAD_ENABLEDSUPPORT_DRIVES
+Ответ
+Обзор
+Члены
+ДЕЙСТВИЕДОКУМЕНТЫРОДИТЕЛИПОСМОТРЕТЬ
+Идентификатор службы
+Обзор
+Члены
+ДОКУМЕНТЫ
+Миниатюра
+Обзор
+Члены
+ТИПURLВЫСОТАШИРИНА
+Тип,Тип,Тип,Тип
+Обзор
+Члены
+ДОКУМЕНТФОТОВИДЕО
+ViewId, ViewId
+Обзор
+Члены
+ДОКУМЕНТЫDOCS_IMAGESDOCS_IMAGES_AND_VIDEOSDOCS_ВИДЕОДОКУМЕНТЫЧЕРТЕЖИПАПКИФОРМЫPDF-файлыПРЕЗЕНТАЦИИТАБЛИЦЫIMAGE_SEARCHКАРТЫФОТО_АЛЬБУМСФОТО_ЗАГРУЗИТЬФОТОRECENTLY_PICKEDВИДЕО_ПОИСКВЕБ-КАМЕРАYOUTUBE
+ViewToken
+Обзор
+Члены
+VIEW_IDЭТИКЕТКАVIEW_OPTIONS
+Интерфейсы
+ДокументОбъект
+Обзор
+Подписи свойств
+адресЛинииаудиторияОписаниеURL-адрес загрузкиошибка дискадискУспехпродолжительностьURL для вставкиiconURLидентификаторisNewisSharedпоследний EditedUtcширотадолготаmimeTypeНазваниеорганизацияDisplayNameродительский идентификаторТелефонНомераРесурсКейвращениестепень вращенияидентификатор службыразмербайтминиатюрытипидентификатор загрузкизагрузочное состояниеURL
+Объект ответа
+Обзор
+Подписи свойств
+действиедокументыродителиViewToken
+МиниатюраОбъект
+Обзор
+Подписи свойств
+высотатипURLширина
+Псевдонимы типов
+МестаРодительскийДокументОбъект
+Приложения Google Workspace
+Консоль администратора
+Облачный поиск
+Gmail
+Google Calendar
+Google Chat
+Google Classroom
+Google Docs
+Google Drive
+,
+Google Forms
+Google Keep
+Гугл встречи
+Google Sheets
+Google Sites
+Google Slides
+Гугл Задачи
+Google Сейф
+Расширяйте, автоматизируйте и делитесь
+Дополнения
+Apps Script
+Приложения для чата
+Приложения для Диска
+Торговая площадка
+Инструменты
+Консоль администратора
+Панель управления скриптами приложений
+Консоль Google Cloud
+Проводник API
+Создатель карточек
+Обучение и поддержка
+С чего начать
+Кодлабы
+Поддержка для разработчиков
+Обновления
+Блог
+Превью разработчиков
+Новости
+X (Твиттер)
+YouTube
+Эта страница переведена с помощью Cloud Translation API.
+Главная
+Google Workspace
+Google Drive
+Справочные материалы
+Отправить отзыв
+Method: files.listLabels
+Оптимизируйте свои подборки
+Сохраняйте и классифицируйте контент в соответствии со своими настройками.
+HTTP-запрос Параметры пути Параметры запроса Тело запроса Тело ответа JSON-представление Области авторизации Попробуйте!  Перечисляет метки в файле.  HTTP-запрос GET https://www.googleapis.com/drive/v3/files/{fileId}/listLabels URL-адрес использует синтаксис транскодирования gRPC .  Параметры пути  Параметры fileId string Идентификатор файла.  Параметры запроса  Параметры maxResults integer Максимальное количество ярлыков, возвращаемых на страницу. Если не установлено, по умолчанию установлено значение 100. pageToken string Токен для продолжения предыдущего запроса списка на следующей странице. Должно быть установлено значение nextPageToken из предыдущего ответа. Тело запроса Тело запроса должно быть пустым.  Тело ответа Список меток, примененных к файлу. В случае успеха тело ответа содержит данные следующей структуры:  JSON-представление {
+"labels": [
+{
+object (Label)
+}
+],
+"nextPageToken": string,
+"kind": string
+} Поля labels[] object ( Label ) Список ярлыков. nextPageToken string Токен страницы для следующей страницы меток. Это поле будет отсутствовать, если достигнут конец списка. Если токен отклонен по какой-либо причине, его следует отбросить и перезапустить нумерацию страниц с первой страницы результатов. Токен страницы обычно действителен в течение нескольких часов. Однако если новые элементы добавляются или удаляются, ожидаемые результаты могут отличаться. kind string Это всегда диск#labelList  Области авторизации Требуется одна из следующих областей OAuth: https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.meet.readonly https://www.googleapis.com/auth/drive.metadata https://www.googleapis.com/auth/drive.metadata.readonly https://www.googleapis.com/auth/drive.readonly Некоторые области ограничены, и для их использования требуется оценка безопасности вашего приложения. Дополнительную информацию см. в руководстве по авторизации .
+Отправить отзыв
+Если не указано иное, контент на этой странице предоставляется по лицензии Creative Commons "С указанием авторства 4.0", а примеры кода – по лицензии Apache 2.0. Подробнее об этом написано в правилах сайта. Java – это зарегистрированный товарный знак корпорации Oracle и ее аффилированных лиц.
+Последнее обновление: 2025-04-18 UTC.
+Соцсети
+Блог
+Instagram
+LinkedIn
+X (Твиттер)
+YouTube
+Программы
+Google Developer Groups
+Google Developer Experts
+Accelerators
+Women Techmakers
+Google Cloud & NVIDIA
+Консоли разработчика
+Google API Console
+Google Cloud Platform Console
+Google Play Console
+Firebase Console
+Actions on Google Console
+Cast SDK Developer Console
+Chrome Web Store Dashboard
+Google Home Developer Console
+Android
+Chrome
+Firebase
+Google Cloud Platform
+Google AI
+Все продукты
+Условия использования
+Конфиденциальность
+Manage cookies
+Подписаться на рассылку Google Developers
+Подписаться
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Polski
+Português – Brasil
+Tiếng Việt
+Türkçe
+Русский
+עברית
+العربيّة
+فارسی
+हिंदी
+বাংলা
+ภาษาไทย
+中文 – 简体
+中文 – 繁體
+日本語
+한국어

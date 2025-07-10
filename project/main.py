@@ -16,6 +16,8 @@ from .worker import (
     celery
 )
 
+from .worker_embedding import create_embedding
+from .datastruct import Texts
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="project/static"), name="static")
@@ -163,6 +165,15 @@ async def delete_session(session_id: str):
     session_object.delete_session(session_id)
     return JSONResponse({"message": "Session deleted successfully"})
 
+@app.post("/create_embedding", status_code=200)
+async def create_embedding_main(texts: Texts):
+    """
+        Создаём эмбеддинги текстов
+    """
+    print(texts.text)
+    task_id = create_embedding(texts).id
+
+    return {"type" : "task", "id": task_id}
 
 @app.get("/tasks/{task_id}")
 async def get_status(task_id):
@@ -192,3 +203,5 @@ async def get_status(task_id):
         }
 
     return JSONResponse(message)
+
+

@@ -1,0 +1,891 @@
+Создание и заполнение папок  |  Google Drive  |  Google for Developers
+Перейти к основному контенту
+Google
+Workspace
+Главная
+Google Drive
+Все продукты
+Приложения Google Workspace
+Консоль администратора
+Облачный поиск
+Gmail
+Google Calendar
+Google Chat
+Google Classroom
+Google Docs
+Google Drive
+,
+Google Forms
+Google Keep
+Гугл встречи
+Google Sheets
+Google Sites
+Google Slides
+Гугл Задачи
+Google Сейф
+Расширяйте, автоматизируйте и делитесь
+Дополнения
+Apps Script
+Приложения для чата
+Приложения для Диска
+Торговая площадка
+Ресурсы
+Инструменты
+Консоль администратора
+Панель управления скриптами приложений
+Консоль Google Cloud
+Проводник API
+Создатель карточек
+Обучение и поддержка
+С чего начать
+Кодлабы
+Поддержка для разработчиков
+Обновления
+Блог
+Превью разработчиков
+Новости
+X (Твиттер)
+YouTube
+/
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Polski
+Português – Brasil
+Tiếng Việt
+Türkçe
+Русский
+עברית
+العربيّة
+فارسی
+हिंदी
+বাংলা
+ภาษาไทย
+中文 – 简体
+中文 – 繁體
+日本語
+한국어
+Войти
+Google Drive
+Обзор
+Руководства
+Справочные материалы
+Примеры
+Поддержка
+Google
+Workspace
+Главная
+Google Drive
+Обзор
+Руководства
+Справочные материалы
+Примеры
+Поддержка
+Все продукты
+Ещё
+Ресурсы
+Ещё
+Начать
+Обзор API Диска
+Начало работы с Google Workspace
+Настроить согласие OAuth
+API Диска
+Выберите области действия
+Краткое руководство
+JavaScriptGoJavaNode.jsPythonЛаборатория Python
+Управление файлами и папками
+ОбзорСоздание файлов и управление имиЗагрузить данные файлаЗагрузка и экспорт файловУправление версиями файловУправление длительными операциямиСоздание и заполнение папокВыбросить или удалить файлы и папкиПоиск файлов и папок
+Управление разрешениями и общим доступом
+Делитесь файлами, папками и дискамиУправление ожидающими предложениями доступа,Управление ожидающими предложениями доступаУправляйте папками с ограниченным и расширенным доступомПередача права собственности на файл,Передача права собственности на файлЗащитить содержимое файла от модификацииДоступ к файлам с общим доступом по ссылке с использованием ключей ресурсов
+Работа с данными приложений и файлов
+Хранить данные приложенияУправление метаданными файлаДобавить пользовательские свойства файлаУправление комментариями и ответамиСоздать ярлык для файла на ДискеСоздайте ярлык для содержимого приложения
+Сбор информации о пользователе
+Вернуть информацию о пользователе, Вернуть информацию о пользователе
+Обработка изменений
+ОбзорОпределите, какой журнал изменений отслеживатьОтслеживайте изменения для пользователей и общих дисковПолучить измененияПолучать уведомления об изменениях ресурсов
+Интеграция с пользовательским интерфейсом Диска
+ОбзорНастройка интеграции пользовательского интерфейса DriveИнтеграция с кнопкой «Новый» интерфейса DriveИнтеграция с контекстным меню Drive UI «Открыть с помощью»
+Интегрируйте виджеты Диска в свое веб-приложение
+Показать Google PickerДобавьте кнопку «Сохранить на диск».Добавьте кнопку «Поделиться»
+Интеграция с общими дисками
+ОбзорРеализовать поддержку общего дискаУправление общими дискамиПоиск общих дисков
+Управление ярлыками
+ОбзорУстановить поле меткиОтменить установку поля ярлыкаУдалить ярлыкСписок меток из файлаВернуть определенные метки из файлаПоиск по ярлыку или полю
+Методы и лучшие практики
+Возвращать определенные поляПовысить производительность
+Устранение неполадок
+Устранить ошибкиУстранение неполадок аутентификации и авторизации
+Опубликуйте свое приложение для Диска
+Используйте бренд Google ДискаПродвигайте и рекламируйте свое приложениеОпубликуйте свое приложение для Диска
+Оставаться в курсе
+Миграция с Drive Android API
+Переход на Drive API v3
+Руководство по переходуРуководство по сравнениюСравнительная ссылкаРуководство по Drive API v2
+API действий на Диске
+Обзор
+Модель данных
+Делать запросы
+Миграция с версии 1
+Краткое руководство
+JavaScriptGoogle Apps ScriptGoJavaNode.jsPython
+Настройте свое приложение
+Как создать проектУстановить клиентскую библиотеку
+Устранение неполадок
+Устранение неполадок аутентификации и авторизации
+API ярлыков дисков
+Обзор
+Жизненный цикл этикетки
+Настройка областей и доступ администратора
+Сравните v2beta и v2
+Краткое руководство
+PythonNode.js
+Создать и опубликовать ярлык
+Обновить ярлык
+Отключить, включить и удалить ярлыки
+Ярлыки поиска
+Устранение неполадок
+Устранение неполадок аутентификации и авторизации
+API выбора Google
+Обзор
+Пример кода
+Расширьте и автоматизируйте
+Дополнения
+Apps Script
+Приложения Google Workspace
+Консоль администратора
+Облачный поиск
+Gmail
+Google Calendar
+Google Chat
+Google Classroom
+Google Docs
+Google Drive
+,
+Google Forms
+Google Keep
+Гугл встречи
+Google Sheets
+Google Sites
+Google Slides
+Гугл Задачи
+Google Сейф
+Расширяйте, автоматизируйте и делитесь
+Дополнения
+Apps Script
+Приложения для чата
+Приложения для Диска
+Торговая площадка
+Инструменты
+Консоль администратора
+Панель управления скриптами приложений
+Консоль Google Cloud
+Проводник API
+Создатель карточек
+Обучение и поддержка
+С чего начать
+Кодлабы
+Поддержка для разработчиков
+Обновления
+Блог
+Превью разработчиков
+Новости
+X (Твиттер)
+YouTube
+Эта страница переведена с помощью Cloud Translation API.
+Главная
+Google Workspace
+Google Drive
+Руководства
+Отправить отзыв
+Создание и заполнение папок
+Оптимизируйте свои подборки
+Сохраняйте и классифицируйте контент в соответствии со своими настройками.
+Папки — это файлы, которые содержат только метаданные и могут использоваться для организации файлов на Google Диске. Они обладают следующими свойствами: Папка — это файл с MIME-типом application/vnd.google-apps.folder без расширения. Псевдоним root можно использовать для ссылки на корневую папку в любом месте, где указан идентификатор файла. Дополнительную информацию об ограничениях для папок на Диске см. в разделе Ограничения на файлы и папки . В этом руководстве объясняется, как выполнять некоторые основные задачи, связанные с папками. Создать папку Чтобы создать папку, используйте метод files.create() с mimeType application/vnd.google-apps.folder и name . В следующем примере кода показано, как создать папку с помощью клиентской библиотеки: Примечание. Если вы используете более старую версию Drive API v2, используйте метод files.insert . Примеры кода вы можете найти на GitHub . Узнайте, как перейти на Drive API v3 .  Ява диск/фрагменты/drive_v3/src/main/java/CreateFolder.java Посмотреть на GitHub import com.google.api.client.googleapis.json.GoogleJsonResponseException;
+import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
+import com.google.api.services.drive.model.File;
+import com.google.auth.http.HttpCredentialsAdapter;
+import com.google.auth.oauth2.GoogleCredentials;
+import java.io.IOException;
+import java.util.Arrays;
+/* Class to demonstrate use of Drive's create folder API */
+public class CreateFolder {
+/**
+* Create new folder.
+*
+* @return Inserted folder id if successful, {@code null} otherwise.
+* @throws IOException if service account credentials file not found.
+*/
+public static String createFolder() throws IOException {
+// Load pre-authorized user credentials from the environment.
+// TODO(developer) - See https://developers.google.com/identity for
+// guides on implementing OAuth2 for your application.
+GoogleCredentials credentials = GoogleCredentials.getApplicationDefault()
+.createScoped(Arrays.asList(DriveScopes.DRIVE_FILE));
+HttpRequestInitializer requestInitializer = new HttpCredentialsAdapter(
+credentials);
+// Build a new authorized API client service.
+Drive service = new Drive.Builder(new NetHttpTransport(),
+GsonFactory.getDefaultInstance(),
+requestInitializer)
+.setApplicationName("Drive samples")
+.build();
+// File's metadata.
+File fileMetadata = new File();
+fileMetadata.setName("Test");
+fileMetadata.setMimeType("application/vnd.google-apps.folder");
+try {
+File file = service.files().create(fileMetadata)
+.setFields("id")
+.execute();
+System.out.println("Folder ID: " + file.getId());
+return file.getId();
+} catch (GoogleJsonResponseException e) {
+// TODO(developer) - handle error appropriately
+System.err.println("Unable to create folder: " + e.getDetails());
+throw e;
+}
+}
+} Питон диск/фрагменты/drive-v3/file_snippet/create_folder.py Посмотреть на GitHub import google.auth
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+def create_folder():
+"""Create a folder and prints the folder ID
+Returns : Folder Id
+Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity
+for guides on implementing OAuth2 for the application.
+"""
+creds, _ = google.auth.default()
+try:
+# create drive api client
+service = build("drive", "v3", credentials=creds)
+file_metadata = {
+"name": "Invoices",
+"mimeType": "application/vnd.google-apps.folder",
+}
+# pylint: disable=maybe-no-member
+file = service.files().create(body=file_metadata, fields="id").execute()
+print(f'Folder ID: "{file.get("id")}".')
+return file.get("id")
+except HttpError as error:
+print(f"An error occurred: {error}")
+return None
+if __name__ == "__main__":
+create_folder() Node.js диск/фрагменты/drive_v3/file_snippets/create_folder.js Посмотреть на GitHub /**
+* Create a folder and prints the folder ID
+* @return{obj} folder Id
+* */
+async function createFolder() {
+// Get credentials and build service
+// TODO (developer) - Use appropriate auth mechanism for your app
+const {GoogleAuth} = require('google-auth-library');
+const {google} = require('googleapis');
+const auth = new GoogleAuth({
+scopes: 'https://www.googleapis.com/auth/drive',
+});
+const service = google.drive({version: 'v3', auth});
+const fileMetadata = {
+name: 'Invoices',
+mimeType: 'application/vnd.google-apps.folder',
+};
+try {
+const file = await service.files.create({
+requestBody: fileMetadata,
+fields: 'id',
+});
+console.log('Folder Id:', file.data.id);
+return file.data.id;
+} catch (err) {
+// TODO(developer) - Handle error
+throw err;
+}
+}PHP диск/фрагменты/drive_v3/src/DriveCreateFolder.php Посмотреть на GitHub use Google\Client;
+use Google\Service\Drive;
+function createFolder()
+{
+try {
+$client = new Client();
+$client->useApplicationDefaultCredentials();
+$client->addScope(Drive::DRIVE);
+$driveService = new Drive($client);
+$fileMetadata = new Drive\DriveFile(array(
+'name' => 'Invoices',
+'mimeType' => 'application/vnd.google-apps.folder'));
+$file = $driveService->files->create($fileMetadata, array(
+'fields' => 'id'));
+printf("Folder ID: %s\n", $file->id);
+return $file->id;
+}catch(Exception $e) {
+echo "Error Message: ".$e;
+}
+}.СЕТЬ диск/фрагменты/drive_v3/DriveV3Snippets/CreateFolder.cs Посмотреть на GitHub using Google.Apis.Auth.OAuth2;
+using Google.Apis.Drive.v3;
+using Google.Apis.Services;
+namespace DriveV3Snippets
+{
+// Class to demonstrate use of Drive create folder API.
+public class CreateFolder
+{
+/// <summary>
+/// Creates a new folder.
+/// </summary>
+/// <returns>created folder id, null otherwise</returns>
+public static string DriveCreateFolder()
+{
+try
+{
+/* Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity for
+guides on implementing OAuth2 for your application. */
+GoogleCredential credential = GoogleCredential.GetApplicationDefault()
+.CreateScoped(DriveService.Scope.Drive);
+// Create Drive API service.
+var service = new DriveService(new BaseClientService.Initializer
+{
+HttpClientInitializer = credential,
+ApplicationName = "Drive API Snippets"
+});
+// File metadata
+var fileMetadata = new Google.Apis.Drive.v3.Data.File()
+{
+Name = "Invoices",
+MimeType = "application/vnd.google-apps.folder"
+};
+// Create a new folder on drive.
+var request = service.Files.Create(fileMetadata);
+request.Fields = "id";
+var file = request.Execute();
+// Prints the created folder id.
+Console.WriteLine("Folder ID: " + file.Id);
+return file.Id;
+}
+catch (Exception e)
+{
+// TODO(developer) - handle error appropriately
+if (e is AggregateException)
+{
+Console.WriteLine("Credential Not found");
+}
+else
+{
+throw;
+}
+}
+return null;
+}
+}
+} Создать файл в определенной папке Чтобы создать файл в определенной папке, используйте метод files.create() и укажите идентификатор папки в parents файла. Свойство parents содержит идентификатор родительской папки, содержащей файл. Свойство parents можно использовать при создании файлов в папке верхнего уровня или любой другой папке. Файл может иметь только одну родительскую папку. Указание нескольких родителей не поддерживается. Если поле parents не указано, файл помещается непосредственно в папку «Мой диск» пользователя. В следующем примере кода показано, как создать файл в определенной папке с помощью клиентской библиотеки: Примечание. Если вы используете более старую версию Drive API v2, используйте метод files.insert . Примеры кода вы можете найти на GitHub . Узнайте, как перейти на Drive API v3 .  Ява диск/фрагменты/drive_v3/src/main/java/UploadToFolder.java Посмотреть на GitHub import com.google.api.client.googleapis.json.GoogleJsonResponseException;
+import com.google.api.client.http.FileContent;
+import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
+import com.google.api.services.drive.model.File;
+import com.google.auth.http.HttpCredentialsAdapter;
+import com.google.auth.oauth2.GoogleCredentials;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
+/* Class to demonstrate Drive's upload to folder use-case. */
+public class UploadToFolder {
+/**
+* Upload a file to the specified folder.
+*
+* @param realFolderId Id of the folder.
+* @return Inserted file metadata if successful, {@code null} otherwise.
+* @throws IOException if service account credentials file not found.
+*/
+public static File uploadToFolder(String realFolderId) throws IOException {
+// Load pre-authorized user credentials from the environment.
+// TODO(developer) - See https://developers.google.com/identity for
+// guides on implementing OAuth2 for your application.
+GoogleCredentials credentials = GoogleCredentials.getApplicationDefault()
+.createScoped(Arrays.asList(DriveScopes.DRIVE_FILE));
+HttpRequestInitializer requestInitializer = new HttpCredentialsAdapter(
+credentials);
+// Build a new authorized API client service.
+Drive service = new Drive.Builder(new NetHttpTransport(),
+GsonFactory.getDefaultInstance(),
+requestInitializer)
+.setApplicationName("Drive samples")
+.build();
+// File's metadata.
+File fileMetadata = new File();
+fileMetadata.setName("photo.jpg");
+fileMetadata.setParents(Collections.singletonList(realFolderId));
+java.io.File filePath = new java.io.File("files/photo.jpg");
+FileContent mediaContent = new FileContent("image/jpeg", filePath);
+try {
+File file = service.files().create(fileMetadata, mediaContent)
+.setFields("id, parents")
+.execute();
+System.out.println("File ID: " + file.getId());
+return file;
+} catch (GoogleJsonResponseException e) {
+// TODO(developer) - handle error appropriately
+System.err.println("Unable to upload file: " + e.getDetails());
+throw e;
+}
+}
+} Питон диск/фрагменты/drive-v3/file_snippet/upload_to_folder.py Посмотреть на GitHub import google.auth
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
+def upload_to_folder(folder_id):
+"""Upload a file to the specified folder and prints file ID, folder ID
+Args: Id of the folder
+Returns: ID of the file uploaded
+Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity
+for guides on implementing OAuth2 for the application.
+"""
+creds, _ = google.auth.default()
+try:
+# create drive api client
+service = build("drive", "v3", credentials=creds)
+file_metadata = {"name": "photo.jpg", "parents": [folder_id]}
+media = MediaFileUpload(
+"download.jpeg", mimetype="image/jpeg", resumable=True
+)
+# pylint: disable=maybe-no-member
+file = (
+service.files()
+.create(body=file_metadata, media_body=media, fields="id")
+.execute()
+)
+print(f'File ID: "{file.get("id")}".')
+return file.get("id")
+except HttpError as error:
+print(f"An error occurred: {error}")
+return None
+if __name__ == "__main__":
+upload_to_folder(folder_id="1s0oKEZZXjImNngxHGnY0xed6Mw-tvspu") Node.js диск/фрагменты/drive_v3/file_snippets/upload_to_folder.js Посмотреть на GitHub /**
+* Upload a file to the specified folder
+* @param{string} folderId folder ID
+* @return{obj} file Id
+* */
+async function uploadToFolder(folderId) {
+const fs = require('fs');
+const {GoogleAuth} = require('google-auth-library');
+const {google} = require('googleapis');
+// Get credentials and build service
+// TODO (developer) - Use appropriate auth mechanism for your app
+const auth = new GoogleAuth({
+scopes: 'https://www.googleapis.com/auth/drive',
+});
+const service = google.drive({version: 'v3', auth});
+// TODO(developer): set folder Id
+// folderId = '1lWo8HghUBd-3mN4s98ArNFMdqmhqCXH7';
+const fileMetadata = {
+name: 'photo.jpg',
+parents: [folderId],
+};
+const media = {
+mimeType: 'image/jpeg',
+body: fs.createReadStream('files/photo.jpg'),
+};
+try {
+const file = await service.files.create({
+requestBody: fileMetadata,
+media: media,
+fields: 'id',
+});
+console.log('File Id:', file.data.id);
+return file.data.id;
+} catch (err) {
+// TODO(developer) - Handle error
+throw err;
+}
+} PHP диск/фрагменты/drive_v3/src/DriveUploadToFolder.php Посмотреть на GitHub use Google\Client;
+use Google\Service\Drive;
+function uploadToFolder($folderId)
+{
+try {
+$client = new Client();
+$client->useApplicationDefaultCredentials();
+$client->addScope(Drive::DRIVE);
+$driveService = new Drive($client);
+$fileMetadata = new Drive\DriveFile(array(
+'name' => 'photo.jpg',
+'parents' => array($folderId)
+));
+$content = file_get_contents('../files/photo.jpg');
+$file = $driveService->files->create($fileMetadata, array(
+'data' => $content,
+'mimeType' => 'image/jpeg',
+'uploadType' => 'multipart',
+'fields' => 'id'));
+printf("File ID: %s\n", $file->id);
+return $file->id;
+} catch (Exception $e) {
+echo "Error Message: " . $e;
+}
+}
+require_once 'vendor/autoload.php';
+uploadToFolder(); .СЕТЬ диск/фрагменты/drive_v3/DriveV3Snippets/UploadToFolder.cs Посмотреть на GitHub using Google.Apis.Auth.OAuth2;
+using Google.Apis.Drive.v3;
+using Google.Apis.Services;
+namespace DriveV3Snippets
+{
+// Class to demonstrate use of Drive upload to folder.
+public class UploadToFolder
+{
+/// <summary>
+/// Upload a file to the specified folder.
+/// </summary>
+/// <param name="filePath">Image path to upload.</param>
+/// <param name="folderId">Id of the folder.</param>
+/// <returns>Inserted file metadata if successful, null otherwise</returns>
+public static Google.Apis.Drive.v3.Data.File DriveUploadToFolder
+(string filePath, string folderId)
+{
+try
+{
+/* Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity for
+guides on implementing OAuth2 for your application. */
+GoogleCredential credential = GoogleCredential.GetApplicationDefault()
+.CreateScoped(DriveService.Scope.Drive);
+// Create Drive API service.
+var service = new DriveService(new BaseClientService.Initializer
+{
+HttpClientInitializer = credential,
+ApplicationName = "Drive API Snippets"
+});
+// Upload file photo.jpg in specified folder on drive.
+var fileMetadata = new Google.Apis.Drive.v3.Data.File()
+{
+Name = "photo.jpg",
+Parents = new List<string>
+{
+folderId
+}
+};
+FilesResource.CreateMediaUpload request;
+// Create a new file on drive.
+using (var stream = new FileStream(filePath,
+FileMode.Open))
+{
+// Create a new file, with metadata and stream.
+request = service.Files.Create(
+fileMetadata, stream, "image/jpeg");
+request.Fields = "id";
+request.Upload();
+}
+var file = request.ResponseBody;
+// Prints the uploaded file id.
+Console.WriteLine("File ID: " + file.Id);
+return file;
+}
+catch (Exception e)
+{
+// TODO(developer) - handle error appropriately
+if (e is AggregateException)
+{
+Console.WriteLine("Credential Not found");
+}
+else if (e is FileNotFoundException)
+{
+Console.WriteLine("File not found");
+}
+else if (e is DirectoryNotFoundException)
+{
+Console.WriteLine("Directory Not found");
+}
+else
+{
+throw;
+}
+}
+return null;
+}
+}
+} Перемещайте файлы между папками Чтобы переместить файлы, необходимо обновить идентификатор parents свойства. Чтобы добавить или удалить родительский элемент для существующего файла, используйте метод files.update() с параметрами запроса addParents и removeParents . Файл может иметь только одну родительскую папку. Указание нескольких родителей не поддерживается. Предупреждение. Несмотря на то, что папка представляет собой тип файла, вы не можете переместить ее из «Моего диска» на общий диск, обновив параметр addParents . Попытка сделать это возвращает ответ с кодом состояния HTTP teamDrivesFolderMoveInNotSupported . Дополнительную информацию и возможные обходные пути см. в разделе Устранение ошибок. В следующем примере кода показано, как перемещать файл между папками с помощью клиентской библиотеки:  Ява диск/фрагменты/drive_v3/src/main/java/MoveFileToFolder.java Посмотреть на GitHub import com.google.api.client.googleapis.json.GoogleJsonResponseException;
+import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
+import com.google.api.services.drive.model.File;
+import com.google.auth.http.HttpCredentialsAdapter;
+import com.google.auth.oauth2.GoogleCredentials;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
+/* Class to demonstrate use case for moving file to folder.*/
+public class MoveFileToFolder {
+/**
+* @param fileId   Id of file to be moved.
+* @param folderId Id of folder where the fill will be moved.
+* @return list of parent ids for the file.
+*/
+public static List<String> moveFileToFolder(String fileId, String folderId)
+throws IOException {
+/* Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity for
+guides on implementing OAuth2 for your application.*/
+GoogleCredentials credentials = GoogleCredentials.getApplicationDefault()
+.createScoped(Arrays.asList(DriveScopes.DRIVE_FILE));
+HttpRequestInitializer requestInitializer = new HttpCredentialsAdapter(
+credentials);
+// Build a new authorized API client service.
+Drive service = new Drive.Builder(new NetHttpTransport(),
+GsonFactory.getDefaultInstance(),
+requestInitializer)
+.setApplicationName("Drive samples")
+.build();
+// Retrieve the existing parents to remove
+File file = service.files().get(fileId)
+.setFields("parents")
+.execute();
+StringBuilder previousParents = new StringBuilder();
+for (String parent : file.getParents()) {
+previousParents.append(parent);
+previousParents.append(',');
+}
+try {
+// Move the file to the new folder
+file = service.files().update(fileId, null)
+.setAddParents(folderId)
+.setRemoveParents(previousParents.toString())
+.setFields("id, parents")
+.execute();
+return file.getParents();
+} catch (GoogleJsonResponseException e) {
+// TODO(developer) - handle error appropriately
+System.err.println("Unable to move file: " + e.getDetails());
+throw e;
+}
+}
+} Питон диск/фрагменты/drive-v3/file_snippet/move_file_to_folder.py Посмотреть на GitHub import google.auth
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+def move_file_to_folder(file_id, folder_id):
+"""Move specified file to the specified folder.
+Args:
+file_id: Id of the file to move.
+folder_id: Id of the folder
+Print: An object containing the new parent folder and other meta data
+Returns : Parent Ids for the file
+Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity
+for guides on implementing OAuth2 for the application.
+"""
+creds, _ = google.auth.default()
+try:
+# call drive api client
+service = build("drive", "v3", credentials=creds)
+# pylint: disable=maybe-no-member
+# Retrieve the existing parents to remove
+file = service.files().get(fileId=file_id, fields="parents").execute()
+previous_parents = ",".join(file.get("parents"))
+# Move the file to the new folder
+file = (
+service.files()
+.update(
+fileId=file_id,
+addParents=folder_id,
+removeParents=previous_parents,
+fields="id, parents",
+)
+.execute()
+)
+return file.get("parents")
+except HttpError as error:
+print(f"An error occurred: {error}")
+return None
+if __name__ == "__main__":
+move_file_to_folder(
+file_id="1KuPmvGq8yoYgbfW74OENMCB5H0n_2Jm9",
+folder_id="1jvTFoyBhUspwDncOTB25kb9k0Fl0EqeN",
+) Node.js диск/фрагменты/drive_v3/file_snippets/move_file_to_folder.js Посмотреть на GitHub /**
+* Change the file's modification timestamp.
+* @param{string} fileId Id of the file to move
+* @param{string} folderId Id of the folder to move
+* @return{obj} file status
+* */
+async function moveFileToFolder(fileId, folderId) {
+const {GoogleAuth} = require('google-auth-library');
+const {google} = require('googleapis');
+// Get credentials and build service
+// TODO (developer) - Use appropriate auth mechanism for your app
+const auth = new GoogleAuth({
+scopes: 'https://www.googleapis.com/auth/drive',
+});
+const service = google.drive({version: 'v3', auth});
+try {
+// Retrieve the existing parents to remove
+const file = await service.files.get({
+fileId: fileId,
+fields: 'parents',
+});
+// Move the file to the new folder
+const previousParents = file.data.parents
+.join(',');
+const files = await service.files.update({
+fileId: fileId,
+addParents: folderId,
+removeParents: previousParents,
+fields: 'id, parents',
+});
+console.log(files.status);
+return files.status;
+} catch (err) {
+// TODO(developer) - Handle error
+throw err;
+}
+} PHP диск/фрагменты/drive_v3/src/DriveMoveFileToFolder.php Посмотреть на GitHub use Google\Client;
+use Google\Service\Drive;
+use Google\Service\Drive\DriveFile;
+function moveFileToFolder($fileId,$folderId)
+{
+try {
+$client = new Client();
+$client->useApplicationDefaultCredentials();
+$client->addScope(Drive::DRIVE);
+$driveService = new Drive($client);
+$emptyFileMetadata = new DriveFile();
+// Retrieve the existing parents to remove
+$file = $driveService->files->get($fileId, array('fields' => 'parents'));
+$previousParents = join(',', $file->parents);
+// Move the file to the new folder
+$file = $driveService->files->update($fileId, $emptyFileMetadata, array(
+'addParents' => $folderId,
+'removeParents' => $previousParents,
+'fields' => 'id, parents'));
+return $file->parents;
+} catch(Exception $e) {
+echo "Error Message: ".$e;
+}
+} .СЕТЬ диск/фрагменты/drive_v3/DriveV3Snippets/MoveFileToFolder.cs Посмотреть на GitHub using Google;
+using Google.Apis.Auth.OAuth2;
+using Google.Apis.Drive.v3;
+using Google.Apis.Services;
+namespace DriveV3Snippets
+{
+// Class to demonstrate use-case of Drive move file to folder.
+public class MoveFileToFolder
+{
+/// <summary>
+/// Move specified file to the specified folder.
+/// </summary>
+/// <param name="fileId">Id of file to be moved.</param>
+/// <param name="folderId">Id of folder where the fill will be moved.</param>
+/// <returns>list of parent ids for the file, null otherwise.</returns>
+public static IList<string> DriveMoveFileToFolder(string fileId,
+string folderId)
+{
+try
+{
+/* Load pre-authorized user credentials from the environment.
+TODO(developer) - See https://developers.google.com/identity for
+guides on implementing OAuth2 for your application. */
+GoogleCredential credential = GoogleCredential.GetApplicationDefault()
+.CreateScoped(DriveService.Scope.Drive);
+// Create Drive API service.
+var service = new DriveService(new BaseClientService.Initializer
+{
+HttpClientInitializer = credential,
+ApplicationName = "Drive API Snippets"
+});
+// Retrieve the existing parents to remove
+var getRequest = service.Files.Get(fileId);
+getRequest.Fields = "parents";
+var file = getRequest.Execute();
+var previousParents = String.Join(",", file.Parents);
+// Move the file to the new folder
+var updateRequest =
+service.Files.Update(new Google.Apis.Drive.v3.Data.File(),
+fileId);
+updateRequest.Fields = "id, parents";
+updateRequest.AddParents = folderId;
+updateRequest.RemoveParents = previousParents;
+file = updateRequest.Execute();
+return file.Parents;
+}
+catch (Exception e)
+{
+// TODO(developer) - handle error appropriately
+if (e is AggregateException)
+{
+Console.WriteLine("Credential Not found");
+}
+else if (e is GoogleApiException)
+{
+Console.WriteLine("File or Folder not found");
+}
+else
+{
+throw;
+}
+}
+return null;
+}
+}
+} Примечание. Если вы используете более раннюю версию Drive API v2, children и parents ресурсы также могут облегчить реорганизацию файлов и папок. Ограничения на файлы и папки Файлы и папки на Диске имеют некоторые ограничения на объем хранилища. Лимит пользовательского элемента Каждый пользователь может иметь до 500 миллионов элементов, созданных этой учетной записью. Когда лимит достигнут, пользователь больше не может создавать или загружать объекты на Диск. Они по-прежнему смогут просматривать и редактировать существующие элементы. Чтобы снова создавать файлы, пользователи должны окончательно удалить элементы или использовать другую учетную запись. Дополнительную информацию см. в разделе Утилизация или удаление файлов и папок . Объекты, которые учитываются в этом пределе: Объекты, созданные или загруженные пользователем на Диск. Объекты, созданные пользователем, но теперь принадлежащие кому-то другому Предметы в мусоре Ярлыки Сторонние ярлыки Объекты, которые не учитываются в этом пределе: Безвозвратно удаленные элементы Объекты, доступные пользователю, но принадлежащие кому-то другому Элементы, принадлежащие пользователю, но созданные кем-то другим Попытки добавить более 500 миллионов элементов возвращают ответ с кодом состояния HTTP activeItemCreationLimitExceeded . Обратите внимание: хотя ограничения на количество элементов, которыми может владеть сервисная учетная запись, не существует, ограничение в 500 миллионов элементов применяется к количеству элементов, которые может создать сервисная учетная запись. Ограничение количества элементов папки В каждой папке на «Моем диске» пользователя имеется ограничение в 500 000 элементов. Это ограничение не распространяется на корневую папку «Мой диск». Предметы, которые учитываются в этом лимите: Папки Файлы. Все типы файлов, независимо от владельца файла. Ярлыки. Считается как один элемент в папке, даже если элемент, на который он указывает, не находится в этой папке. Дополнительную информацию см. в разделе Создание ярлыка для файла на Диске . Сторонние ярлыки. Считается как один элемент в папке, даже если элемент, на который он указывает, не находится в этой папке. Дополнительные сведения см. в разделе Создание файла ярлыка для содержимого, хранящегося в вашем приложении . Дополнительную информацию об ограничениях папок см. в разделе Ограничения папок на Google Диске . Ограничение глубины папки Мой диск пользователя не может содержать более 100 уровней вложенности папок. Это означает, что дочерняя папка не может храниться в папке глубиной более 99 уровней. Это ограничение применимо только к дочерним папкам. Дочерний файл с типом MIME, отличным от application/vnd.google-apps.folder освобождается от этого ограничения. Например, на следующей схеме новая папка может быть вложена в папку с номером 99, но не в папку с номером 100. Однако в папке с номером 100 могут храниться файлы, как и в любой другой папке Диска:  Попытки добавить более 100 уровней папок возвращают ответ с кодом состояния HTTP myDriveHierarchyDepthLimitExceeded . Примечание. В API Google Диска нет поля files , которое могло бы возвращать глубину папки. Чтобы определить глубину папки, необходимо вручную подняться по иерархии папок. Связанные темы Создание файлов и управление ими Управление метаданными файла Ограничения на файлы и папки на общих дисках
+Отправить отзыв
+Если не указано иное, контент на этой странице предоставляется по лицензии Creative Commons "С указанием авторства 4.0", а примеры кода – по лицензии Apache 2.0. Подробнее об этом написано в правилах сайта. Java – это зарегистрированный товарный знак корпорации Oracle и ее аффилированных лиц.
+Последнее обновление: 2025-05-04 UTC.
+Соцсети
+Блог
+Instagram
+LinkedIn
+X (Твиттер)
+YouTube
+Программы
+Google Developer Groups
+Google Developer Experts
+Accelerators
+Women Techmakers
+Google Cloud & NVIDIA
+Консоли разработчика
+Google API Console
+Google Cloud Platform Console
+Google Play Console
+Firebase Console
+Actions on Google Console
+Cast SDK Developer Console
+Chrome Web Store Dashboard
+Google Home Developer Console
+Android
+Chrome
+Firebase
+Google Cloud Platform
+Google AI
+Все продукты
+Условия использования
+Конфиденциальность
+Manage cookies
+Подписаться на рассылку Google Developers
+Подписаться
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Polski
+Português – Brasil
+Tiếng Việt
+Türkçe
+Русский
+עברית
+العربيّة
+فارسی
+हिंदी
+বাংলা
+ภาษาไทย
+中文 – 简体
+中文 – 繁體
+日本語
+한국어

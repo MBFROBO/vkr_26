@@ -16,8 +16,11 @@ def prompt():
     """
 
 
+
 def test_model_initialization(model):
-    """Test the initialization of the Model class."""
+    """
+        Test the initialization of the Model class.
+    """
     assert model is not None
     assert model.context_manager is not None
     assert model.connect_llm is not None
@@ -25,5 +28,7 @@ def test_model_initialization(model):
 
 
 def test_model_response(model, prompt):
-    """Test getting the context from the Model class."""
+    """
+        Test getting the context from the Model class.
+    """
     response = model.get_context(prompt)
