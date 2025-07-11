@@ -21,3 +21,8 @@ CREATE_EMBEDDING_PATH = "http://127.0.0.1:8005/embed"
 def create_embedding(texts: dict):
     response = requests.post(CREATE_EMBEDDING_PATH, data=texts)
     return response
+
+
+@celery.task(task_name="get_embedding")
+def get_embedding(text: str):
+    return Embedding().to_embeddings(text)

@@ -1,6 +1,6 @@
 import sys
 from types import FunctionType
-from typing import Optional, Sequence, Any
+from typing import Optional, Sequence, Any, List
 from sqlalchemy.engine import Row, Result
 from sqlalchemy.orm import Session
 from sqlalchemy import text
@@ -18,7 +18,6 @@ class BaseConnection:
         self.aggregates = ["AVG", "COUNT", "MAX", "MIN", "SUM"]
         self.conditions = ["AND", "OR"]
 
-
     def where(self, **kwargs):
         """
         Метод для добавления условий к запросу.
@@ -27,9 +26,7 @@ class BaseConnection:
         """
         self._where = """
             WHERE {conditions}
-        """.format(
-            conditions=" AND ".join([f"{k} = :{k}" for k in kwargs.keys()])
-        )  
+        """.format(conditions=" AND ".join([f"{k} = :{k}" for k in kwargs.keys()]))
         self._where_params = kwargs
         return self
 
@@ -86,14 +83,14 @@ class BaseConnection:
         """
         _name = func.__name__
         _mode = str(_name).split("_")[0]
-        if _mode not in ["read", "create", "update", "delete"]:
+        if _mode not in ["read", "create", "update", "delete", "search"]:
             raise ValueError(
                 "Имя функции должно содержать в себе ['read','create','update','delete']"
             )
         else:
             return _mode
 
-    def select_mode(self, data, func) -> Sequence[Row[Any]] | Exception |  None | Result:
+    def select_mode(self, data, func) -> Sequence[Row[Any]] | Exception | None | Result:
         """
         Выбирает режим операции CRUD и выполняет соответствующий метод.
         :param data: данные для операции CRUD
@@ -111,7 +108,13 @@ class BaseConnection:
                 _result = self.base_update(data)
             case "delete":
                 _result = self.base_delete(data)
-
+            case "search":
+                if isinstance(data, list):
+                    _result = self.search_vector(data[0], data[1])
+                else:
+                    raise ValueError(
+                        "Неверный формат данных для поиска в функции search vector"
+                    )
         return _result
 
     def base_delete(self, data: dict):
@@ -134,6 +137,31 @@ class BaseConnection:
                 session.rollback()
                 raise e
 
+    def search_vector(self, embedding: List[float], k: int = 5):
+        """
+        Выполняет kNN - поиск по эмбеддингу.
+        :param embedding: список чисел - вектор эмбеддинга
+        :param k: количество ближайших соседей
+        :return: результаты поиска по КОСИНУСНОМУ сходству
+        """
+        query = f"""
+            SELECT *, 
+                embedding <=> :embedding AS distance
+            FROM {self.model_class.repr_table_name()}
+            ORDER BY distance
+            LIMIT :k;
+        """
+
+        with Session(bind=self.engine) as session:
+            try:
+                result = session.execute(
+                    text(query), {"embedding": str(embedding), "k": k}
+                )
+                return result.fetchall()
+            except Exception as e:
+                session.rollback()
+                raise e
+
     def base_read(self) -> Sequence[Row[Any]] | Exception:
         """
         Выполняет чтение данных из базы данных.
@@ -143,7 +171,9 @@ class BaseConnection:
             try:
                 if hasattr(self, "_where"):
                     result = session.execute(
-                        text(f"SELECT * from {self.model_class.repr_table_name()} {self._where}"),
+                        text(
+                            f"SELECT * from {self.model_class.repr_table_name()} {self._where}"
+                        ),
                         self._where_params,
                     )
                 else:

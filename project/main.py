@@ -13,10 +13,11 @@ from .worker import (
     generate_summary,
     generate_followup_questions,
     generate_result,
-    celery
+    celery,
+    demo
 )
 
-from .worker_embedding import create_embedding
+from .worker_embedding import create_embedding, get_embedding
 from .datastruct import Texts
 
 app = FastAPI()
@@ -44,11 +45,25 @@ async def wait_for_result(task_id: str, timeout: int = 30, poll_interval: int = 
     return result.result
 
 
-
 @app.get("/")
 async def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
+@app.post("/chat/demo", status_code=200)
+async def demo_chat(prompt: Texts):
+    """
+        Демоентрационный чат
+    """
+    embeddings_id =  get_embedding.delay(prompt).id
+
+    try:
+        embeddings = await wait_for_result(embeddings_id, poll_interval=1)
+    except TimeoutError as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    except Exception as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    
+    task_id = demo.delay(prompt.text, embeddings).id
 
 @app.post("/create_session", status_code=200)
 async def create_session():
@@ -85,38 +100,42 @@ async def func_start_chat(session_id: str, request: Request):
         return JSONResponse({"error": str(e)}, status_code=500)
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
-    
-    return {"type":"task", "message": result}
+
+    return {"type": "task", "message": result}
+
+
+
 
 @app.post("/chat/leading_questions/{session_id}", status_code=200)
 async def func_leading_questions(
-    session_id: str, 
-    prompt: Annotated[str | None, Form()] = None
+    session_id: str, prompt: Annotated[str | None, Form()] = None
 ):
     """
-        Генерируем наводящие вопросы для пользователя по его UUID сессии
+    Генерируем наводящие вопросы для пользователя по его UUID сессии
     """
 
     task_id = generate_followup_questions.delay(session_id, prompt).id
 
     return {"type": "task", "id": task_id}
 
+
 @app.post("/chat/send/{session_id}", status_code=200)
 async def func_chat(session_id: str, question: Annotated[str | None, Form()] = None):
     """
-        Отправляем сообщение в чат с пользователем по его UUID сессии
+    Отправляем сообщение в чат с пользователем по его UUID сессии
     """
     return JSONResponse({"message": "Chat message sent"})
 
+
 @app.post("/chat/answers_for_questions/{session_id}", status_code=200)
 async def answ_for_questions(
-    session_id: str, 
+    session_id: str,
     answer_1: Annotated[str | None, Form()] = None,
     answer_2: Annotated[str | None, Form()] = None,
-    answer_3: Annotated[str | None, Form()] = None
+    answer_3: Annotated[str | None, Form()] = None,
 ):
     """
-        Отправляем ответ на наводящие вопросы по UUID сессии
+    Отправляем ответ на наводящие вопросы по UUID сессии
     """
     answers = f"""
     1. {answer_1}
@@ -127,6 +146,7 @@ async def answ_for_questions(
     task_id = generate_answer.delay(session_id, answers).id
 
     return {"type": "task", "id": task_id}
+
 
 @app.post("/chat/summary/{session_id}", status_code=200)
 async def generate_summary_task(session_id: str):
@@ -139,6 +159,7 @@ async def generate_summary_task(session_id: str):
 
     return {"type": "task", "id": task_id}
 
+
 @app.post("/chat/result/{session_id}", status_code=200)
 async def generate_result_message(session_id: str):
     """
@@ -150,6 +171,7 @@ async def generate_result_message(session_id: str):
     task_id = generate_result.delay(session_id, prompt).id
 
     return {"type": "task", "id": task_id}
+
 
 @app.delete("/delete_session/{session_id}", status_code=200)
 async def delete_session(session_id: str):
@@ -165,24 +187,25 @@ async def delete_session(session_id: str):
     session_object.delete_session(session_id)
     return JSONResponse({"message": "Session deleted successfully"})
 
+
 @app.post("/create_embedding", status_code=200)
 async def create_embedding_main(texts: Texts):
     """
-        Создаём эмбеддинги текстов
+    Создаём эмбеддинги текстов
     """
     print(texts.text)
     task_id = create_embedding(texts).id
 
-    return {"type" : "task", "id": task_id}
+    return {"type": "task", "id": task_id}
+
 
 @app.get("/tasks/{task_id}")
 async def get_status(task_id):
     task_result = celery.AsyncResult(task_id)
 
     if task_result.state == "PENDING":
-        message = {"status": "pending", 
-                   "task_id": task_id}
-        
+        message = {"status": "pending", "task_id": task_id}
+
     elif task_result.state == "SUCCESS":
         message = {
             "status": "success",
@@ -203,5 +226,3 @@ async def get_status(task_id):
         }
 
     return JSONResponse(message)
-
-

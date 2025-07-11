@@ -73,3 +73,13 @@ def generate_answer(session_id: str, prompt: str) -> dict:
 def generate_result(session_id: str, result_prompt: str) -> dict:
     reslut = session_object.get_session(session_id).pipeline(result_prompt)
     return {"type": "summary", "content": reslut}
+
+@celery.task(name="demo")
+def demo(prompt: str, context: str) -> dict:
+    model = Model()
+    answer = model.demo_answer(prompt, context)
+
+    return {"type": "demo", "content": answer}
+
+
+    

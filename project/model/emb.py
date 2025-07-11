@@ -5,8 +5,8 @@ import torch
 
 from typing import List, Tuple, Dict
 from .connect import Connect_LLM
+from sentence_transformers import SentenceTransformer
 
-# from openai.embeddings_utils import get_embedding, cosine_similarity
 from pathlib import Path
 from .settings import CHUNCKS_PATH, EMBEDDINGS_PATH, EMBEDDINGS_OPENAI_PATH
 
@@ -20,6 +20,7 @@ class Embedding(Connect_LLM):
         self.chunks, self.embeddings = self.load_chunks_and_embeddings(
             CHUNCKS_PATH, EMBEDDINGS_PATH
         )
+        self.model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
     def load_chunks_and_embeddings(
         self, chunks_path: str, embeddings_path: str
@@ -51,7 +52,7 @@ class Embedding(Connect_LLM):
         """
         Выполняет поиск по эмбеддингам и возвращает топ-K результатов.
         """
-        query_embedding = self.model.encode(query, convert_to_tensor=True)
+        query_embedding = self.model.encode(query, convert_to_tensor=False)
 
         if query_embedding.dtype != torch.float32:
             query_embedding = query_embedding.type(torch.float32)
@@ -70,8 +71,14 @@ class Embedding(Connect_LLM):
                     "similarity": float(similarities[idx].item()),
                 }
             )
-
         return results
+
+    def to_embeddings(self, text: str) -> list[float]:
+        """
+            Функция возращает эмбеддинги для текста
+        """
+        query_embedding = self.model.encode(text, convert_to_tensor=False)
+        return query_embedding.tolist()
 
     @staticmethod
     def cosine_similarity(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
@@ -116,14 +123,6 @@ class Embedding(Connect_LLM):
             embeddings.append(struct)
 
         return pd.DataFrame(embeddings)
-
-    # def huggingface_embeddings(self, prompt: str) -> List[float]:
-    #     """
-    #         Получает эмбеддинг для заданного текста с использованием OpenAI API.
-    #     """
-    #     response = self.model.feature_extraction(prompt, model=self.model_name)
-
-    #     return response
 
     def search_chunks_openai(self, df, product_description, n=3, pprint=True):
         """

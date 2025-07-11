@@ -21,6 +21,34 @@ class Model(Connect_LLM, ContextManager):
         )
         self.session_id = session_id
 
+    def demo_answer(self, prompt, context: str):
+        """
+            Демонстрационный ответ на запрос (с контекстом)
+        """
+        try:
+            response = self.model_llm.chat.completions.create(
+                model=self.model_name,
+                messages=[
+
+                    {
+                        "role": "system",
+                        "content": f"""
+                            Отвечай в только а приведённом ниже контексте
+                            если ответа нет в контексте, то ответь: К сожалению, я не могу ответить на этот вопрос.
+
+                            Контекст: {context}
+                        """,
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.7,
+            )
+            answer = response.choices[0].message.content.strip()
+
+            return answer
+        except Exception as e:
+            raise e
+
     def model_init(self):
         """
         Инициализируем соединение с API LLM
