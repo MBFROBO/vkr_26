@@ -17,7 +17,7 @@ from .worker import (
     demo
 )
 
-from .worker_embedding import create_embedding, get_embedding
+from .worker_embedding import create_embedding, embed_context
 from .datastruct import Texts
 
 app = FastAPI()
@@ -50,20 +50,26 @@ async def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
 @app.post("/chat/demo", status_code=200)
-async def demo_chat(prompt: Texts):
+async def demo_chat(prompt: Texts = Form(...)):
     """
         Демоентрационный чат
     """
-    embeddings_id =  get_embedding.delay(prompt).id
-
+    embed_context_ravel = None
+    embeddings_id = embed_context.delay(prompt.text).id
+    
     try:
-        embeddings = await wait_for_result(embeddings_id, poll_interval=1)
+        embed_context_ravel = await wait_for_result(embeddings_id, poll_interval=1)
     except TimeoutError as e:
         return JSONResponse({"error": str(e)}, status_code=500)
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
-    
-    task_id = demo.delay(prompt.text, embeddings).id
+
+    print(embed_context_ravel['content'])
+    task_id = demo.delay(prompt.text, embed_context_ravel['content']).id
+
+    return {"type": "task", "message": task_id}
+
+
 
 @app.post("/create_session", status_code=200)
 async def create_session():

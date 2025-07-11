@@ -67,4 +67,7 @@ def test_search_chunks(text, crud_fixture):
     result_embedding = Embedding().to_embeddings(text)
     crud_search = crud_fixture.search_apidocs(result_embedding, 5)
 
-    print(crud_search)
+    df = pd.DataFrame(crud_search)
+
+    print(df)
+    print(df['content'].ravel())

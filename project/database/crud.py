@@ -113,3 +113,6 @@ class crud:
             k: int - количество результатов
         """
         return [embedding, k]
+    
+
+crud_init = crud()

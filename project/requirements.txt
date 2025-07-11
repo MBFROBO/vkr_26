@@ -1,3 +1,4 @@
+psycopg2==2.9.9
 aiofiles==23.1.0
 celery==5.2.7
 fastapi==0.116.0
@@ -16,3 +17,4 @@ openai==1.91.0
 pandas==2.3.0
 PyYAML==6.0.2
 pydantic==2.10.1
+SQLAlchemy==2.0.40

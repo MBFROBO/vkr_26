@@ -1,7 +1,9 @@
 import os
 import requests
+import pandas as pd
 from celery import Celery
 from .model import Embedding
+from .database import crud_init
 
 
 celery = Celery(__name__)
@@ -23,6 +25,14 @@ def create_embedding(texts: dict):
     return response
 
 
-@celery.task(task_name="get_embedding")
-def get_embedding(text: str):
-    return Embedding().to_embeddings(text)
+@celery.task(task_name = "demo")
+def embed_context(prompt: str):
+    """
+        Составляем эмбеддинговый контекст
+    """
+    result_embedding = Embedding().to_embeddings(prompt)
+    crud_search = crud_init.search_apidocs(result_embedding, 5)
+
+    df = pd.DataFrame(crud_search)
+    return {"type": "chunk list", "content":
+            str(df['content'].ravel().tolist())}
