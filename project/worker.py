@@ -52,27 +52,27 @@ def start_chat(session_id: str) -> dict:
 
 
 @celery.task(name="generate_followup_questions", queue = "AI_worker")
-def generate_followup_questions(session_id: str, prompt: str) -> dict:
-    questions = session_object.get_session(session_id).pipeline(prompt)
+def generate_followup_questions(session_id: str, prompt: str, embed_model_context: str) -> dict:
+    questions = session_object.get_session(session_id).pipeline(prompt, 'leading_questions')
     return extract_questions_dict(questions)
 
 
-@celery.task(name="generate_summary", queue = "AI_worker")
-def generate_summary(session_id: str, summirize_prompt: str) -> dict:
-    summary = session_object.get_session(session_id).pipeline(summirize_prompt)
-    return {"type": "summary", "content": summary}
+@celery.task(name="add_context", queue = "AI_worker")
+def add_context(session_id: str, correct: str) -> dict:
+    new_result = session_object.get_session(session_id).pipeline(correct, 'add_context')
+    return {"type": "add_context", "content": new_result}
 
 
 @celery.task(name="generate_answer", queue = "AI_worker")
 def generate_answer(session_id: str, prompt: str) -> dict:
-    answer = session_object.get_session(session_id).pipeline(prompt)
+    answer = session_object.get_session(session_id).pipeline(prompt,'answer_leading_questios')
     return {"type": "answer", "content": answer}
 
 
 @celery.task(name="generate_result", queue = "AI_worker")
-def generate_result(session_id: str, result_prompt: str) -> dict:
-    reslut = session_object.get_session(session_id).pipeline(result_prompt)
-    return {"type": "summary", "content": reslut}
+def generate_result(session_id: str) -> dict:
+    reslut = session_object.get_session(session_id).pipeline("", 'result_message')
+    return {"type": "result", "content": reslut}
 
 
 @celery.task(name="demo", queue = "AI_worker")

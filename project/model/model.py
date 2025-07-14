@@ -1,4 +1,5 @@
 from .connect import Connect_LLM
+from typing import Literal
 # from .emb import Embedding
 from .context import ContextManager, ContextTemplate
 from .settings import MODEL_NAME
@@ -21,15 +22,15 @@ class Model(Connect_LLM, ContextManager):
         )
         self.session_id = session_id
 
+    
     def demo_answer(self, prompt, context: str):
         """
-            Демонстрационный ответ на запрос (с контекстом)
+        Демонстрационный ответ на запрос (с контекстом)
         """
         try:
             response = self.model_llm.chat.completions.create(
                 model=self.model_name,
                 messages=[
-
                     {
                         "role": "system",
                         "content": f"""
@@ -56,29 +57,54 @@ class Model(Connect_LLM, ContextManager):
         """
         pass
 
-    def pipeline(self, question: str) -> str:
+    def pipeline(self, question: str, system_initial: Literal[
+        "add_context", "leading_questions", "result_message", "default", "answer_leading_questios", None
+    ] = None, embedded_context: str | None = None) -> str:
         """
         Основной метод для генерации ответа на вопрос с использованием контекста.
         """
+
+        if embedded_context:
+            self.context_manager.get_context_user()["content"] += embedded_context
+
+        match system_initial:
+            case "add_context":
+                sys_prompt = self.context_manager.add_context()
+            case "leading_questions":
+                sys_prompt = self.context_manager.init_leading_questions()
+            case "result_message":
+                sys_prompt = self.context_manager.init_result_message()
+            case "answer_leading_questios":
+                sys_prompt = {
+                    'content': None
+                }
+            case None:
+                sys_prompt = {
+                    'content': None
+                }
+
         try:
             prompt = self.context_manager.get_context_user()["content"] + question
         except KeyError:
             raise KeyError(
                 "Контекст пользователя не найден. Убедитесь, что сессия и контекст инициализированы."
             )
-        return self.generate_answer_openai(prompt)
+        return self.generate_answer_openai(prompt, sys_prompt)
 
-
-    def generate_answer_openai(self, prompt: dict):
+    def generate_answer_openai(self, prompt: dict, system: dict):
         try:
             response = self.model_llm.chat.completions.create(
                 model=self.model_name,
                 messages=[
-                    # self.context_manager.get_context_system(),
-                    # prompt,
+                    {
+                        "role": "assistant",
+                        "content": self.context_manager.get_context_assistant()[
+                            "content"
+                        ],
+                    },
                     {
                         "role": "system",
-                        "content": self.context_manager.get_context_system()["content"],
+                        "content": system.get("content"),
                     },
                     {"role": "user", "content": prompt},
                 ],
@@ -86,33 +112,14 @@ class Model(Connect_LLM, ContextManager):
             )
             answer = response.choices[0].message.content.strip()
 
-            self.context_manager.update_context_system(prompt)
-            self.context_manager.update_context_system(answer)
+            self.context_manager.update_context_assistant(answer)
 
             return answer
         except Exception as e:
             raise e
-
-    def generate_summary() -> dict:
-        """ """
-        pass
 
     def init_message_generate(self):
         """
         Инициализирует сообщение для генерации ответа.
         """
         return "Здравствуйте, какую задачу я могу решить для Вас?"
-
-    def init_leading_questions(self):
-        prompt = {
-            "role": "system",
-            "content": """Сформулируй 3 наводящих вопроса к пользователю, чтобы уточнить детали.
-                Пример формата:
-                1. В первом вопросе уточни вопрос о платформе, на которой нужно реализовать решения.
-                2. Во втором вопросе уточни, какие данные нужно использовать для решения задачи.
-                3. В третьем вопросе уточни, какие ограничения есть по времени или ресурсам для решения задачи.
-
-                Выведи только вопросы, без лишнего текста.""",
-        }
-
-        return prompt

@@ -25,13 +25,13 @@ def create_embedding(texts: dict):
     return response
 
 
-@celery.task(task_name = "demo", queue = 'Embed_worker')
+@celery.task(task_name = "demo",  queue = 'Embed_worker')
 def embed_context(prompt: str):
     """
         Составляем эмбеддинговый контекст
     """
     result_embedding = Embedding().to_embeddings(prompt)
-    crud_search = crud_init.search_apidocs(result_embedding, 5)
+    crud_search = crud_init.search_apidocs(result_embedding, 3)
 
     df = pd.DataFrame(crud_search)
     return {"type": "chunk list", "content":

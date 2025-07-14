@@ -10,7 +10,7 @@ from .worker import (
     create_task,
     start_chat,
     generate_answer,
-    generate_summary,
+    add_context,
     generate_followup_questions,
     generate_result,
     celery,
@@ -64,7 +64,6 @@ async def demo_chat(prompt: Texts = Form(...)):
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
 
-    print(embed_context_ravel['content'])
     task_id = demo.delay(prompt.text, embed_context_ravel['content']).id
 
     return {"type": "task", "id": task_id}
@@ -120,7 +119,17 @@ async def func_leading_questions(
     Генерируем наводящие вопросы для пользователя по его UUID сессии
     """
 
-    task_id = generate_followup_questions.delay(session_id, prompt).id
+    embed_context_ravel = None
+    embeddings_id = embed_context.delay(prompt).id
+    
+    try:
+        embed_context_ravel = await wait_for_result(embeddings_id, poll_interval=1)
+    except TimeoutError as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    except Exception as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    
+    task_id = generate_followup_questions.delay(session_id, prompt, embed_context_ravel.get('content')).id
 
     return {"type": "task", "id": task_id}
 
@@ -148,20 +157,16 @@ async def answ_for_questions(
     2. {answer_2}
     3. {answer_3}
     """
-
     task_id = generate_answer.delay(session_id, answers).id
 
     return {"type": "task", "id": task_id}
 
 
-@app.post("/chat/summary/{session_id}", status_code=200)
-async def generate_summary_task(session_id: str):
+@app.post("/chat/add_context/{session_id}", status_code=200)
+async def add_context_task(session_id: str, correction: Annotated[str | None, Form()] = None):
     """Генерируем саммари по UUID сессии"""
 
-    prompt = """Суммаризируй весь диалог с user и дай выжимку для решения задачи пользователя
-    В конце задай вопрос: подтверждаете ли вы данное резюме или продолжим диалог?"""
-
-    task_id = generate_summary.delay(session_id, prompt).id
+    task_id = add_context.delay(session_id, correction).id
 
     return {"type": "task", "id": task_id}
 
@@ -171,10 +176,8 @@ async def generate_result_message(session_id: str):
     """
     Генерируем ответ ассистента по UUID сессии
     """
-    prompt = """Сгенерируй ответ ассистента на основе саммари и наводящих вопросов
-    Ответ должен быть в формате JSON, где ключи - это вопросы, а значения - ответы"""
 
-    task_id = generate_result.delay(session_id, prompt).id
+    task_id = generate_result.delay(session_id).id
 
     return {"type": "task", "id": task_id}
 
