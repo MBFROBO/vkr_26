@@ -22,7 +22,7 @@ services:
 
     worker:
         build: .
-        command: celery -A project.worker.celery worker --loglevel=info --logfile=logs/celery.log
+        command: celery -A project.worker.celery worker --loglevel=info --logfile=logs/celery.log  -n worker1 -Q AI_worker
         volumes:
             - ./project:/usr/src/app/project
         environment:
@@ -34,7 +34,7 @@ services:
 
     worker-embeddings:
         build: .
-        command: celery -A project.worker_embedding.celery worker --loglevel=info --logfile=logs/celery_w1.log
+        command: celery -A project.worker_embedding.celery worker --loglevel=info --logfile=logs/celery_w1.log -n worker2 -Q Embed_worker
         volumes:
             - ./project:/usr/src/app/project
         environment:

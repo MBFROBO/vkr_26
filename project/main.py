@@ -67,7 +67,7 @@ async def demo_chat(prompt: Texts = Form(...)):
     print(embed_context_ravel['content'])
     task_id = demo.delay(prompt.text, embed_context_ravel['content']).id
 
-    return {"type": "task", "message": task_id}
+    return {"type": "task", "id": task_id}
 
 
 

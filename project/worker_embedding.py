@@ -19,13 +19,13 @@ celery.conf.result_backend = os.environ.get(
 CREATE_EMBEDDING_PATH = "http://127.0.0.1:8005/embed"
 
 
-@celery.task(task_name="create_embedding")
+@celery.task(task_name="create_embedding", queue = 'Embed_worker')
 def create_embedding(texts: dict):
     response = requests.post(CREATE_EMBEDDING_PATH, data=texts)
     return response
 
 
-@celery.task(task_name = "demo")
+@celery.task(task_name = "demo", queue = 'Embed_worker')
 def embed_context(prompt: str):
     """
         Составляем эмбеддинговый контекст

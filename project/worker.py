@@ -32,14 +32,14 @@ def extract_questions_dict(text: str) -> dict:
         for num, txt in matches
     }
 
-@celery.task(name="create_task")
+@celery.task(name="create_task", queue = "AI_worker")
 def create_task():
     model = Model()
     session_id = session_object.create_session(model)
     return {"session_id": str(session_id)}
 
 
-@celery.task(name="start_chat")
+@celery.task(name="start_chat", queue = "AI_worker")
 def start_chat(session_id: str) -> dict:
     """
     Начало сессии чата с пользователем.
@@ -51,31 +51,31 @@ def start_chat(session_id: str) -> dict:
     return {"type": "init", "content": message}
 
 
-@celery.task(name="generate_followup_questions")
+@celery.task(name="generate_followup_questions", queue = "AI_worker")
 def generate_followup_questions(session_id: str, prompt: str) -> dict:
     questions = session_object.get_session(session_id).pipeline(prompt)
     return extract_questions_dict(questions)
 
 
-@celery.task(name="generate_summary")
+@celery.task(name="generate_summary", queue = "AI_worker")
 def generate_summary(session_id: str, summirize_prompt: str) -> dict:
     summary = session_object.get_session(session_id).pipeline(summirize_prompt)
     return {"type": "summary", "content": summary}
 
 
-@celery.task(name="generate_answer")
+@celery.task(name="generate_answer", queue = "AI_worker")
 def generate_answer(session_id: str, prompt: str) -> dict:
     answer = session_object.get_session(session_id).pipeline(prompt)
     return {"type": "answer", "content": answer}
 
 
-@celery.task(name="generate_result")
+@celery.task(name="generate_result", queue = "AI_worker")
 def generate_result(session_id: str, result_prompt: str) -> dict:
     reslut = session_object.get_session(session_id).pipeline(result_prompt)
     return {"type": "summary", "content": reslut}
 
 
-@celery.task(name="demo")
+@celery.task(name="demo", queue = "AI_worker")
 def demo(prompt: str, context: str) -> dict:
     model = Model()
     answer = model.demo_answer(prompt, context)
