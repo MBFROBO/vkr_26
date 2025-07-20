@@ -35,6 +35,68 @@ class ContextTemplate:
         }
         return prompt
     
+    def result_prompt(self) -> dict[str, any]:
+        prompt = {
+            "role": "system",
+            "content": """
+                Сформируй ответ в формате JSON для автоматизации процесса на основе данных из БД и ответов пользователя:
+                
+                Инструкции:
+                1. **Выбор модулей**:
+                - Триггер: Найди в module_trigger запись с type="WEBHOOK" и label="Получены данные из формы"
+                - Действие: Найди в module_action запись с type="CREATE_DEAL" и crm="{{selected_crm}}"
+                
+                2. **Шаги**:
+                [
+                    {
+                        "id": "{{trigger.id}}",
+                        "type": "TRIGGER_WEBHOOK",
+                        "parentModuleId": "{{trigger.parent_id}}",
+                        "handlerId": "{{trigger.handler_id}}",
+                        "source": "webhook:CUSTOM_WEBHOOK",
+                        "nextStepId": ["{{action.id}}"]
+                    },
+                    {
+                        "id": "{{action.id}}",
+                        "type": "ACTION",
+                        "parentModuleId": "{{action.parent_id}}",
+                        "handlerId": "{{action.handler_id}}",
+                        "source": "{{crm}}:create_deal",
+                        "parametersConfiguration": {
+                            "FIELDS": {
+                                "TITLE": "{{form_title_pattern}}"
+                            }
+                        }
+                    }
+                ]
+                
+                3. **Edges**:
+                [
+                    {
+                        "id": "{{edge.id}}",
+                        "source": "{{action.id}}",
+                        "target": "{{trigger.id}}",
+                        "type": "gradient"
+                    }
+                ]
+                
+                4. **Динамические поля**:
+                - {{selected_crm}} - CRM из ответа пользователя
+                - {{form_title_pattern}} - шаблон из ответа пользователя (например: "Заявка от {{name}} {{email}}")
+                - Все ID берутся из соответствующих записей в БД
+                - connectionId всегда null
+                
+                Пример вывода:
+                {
+                    "name": "Автоматизация {{selected_crm}}",
+                    "description": "Создание сделки из формы на сайте",
+                    "steps": [...],
+                    "edges": [...]
+                }
+            """.replace("    ", "")
+        }
+        return prompt
+    
 
     def init_leading_questions(self):
         prompt = {

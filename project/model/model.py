@@ -1,5 +1,6 @@
 from .connect import Connect_LLM
 from typing import Literal
+
 # from .emb import Embedding
 from .context import ContextManager, ContextTemplate
 from .settings import MODEL_NAME
@@ -22,7 +23,6 @@ class Model(Connect_LLM, ContextManager):
         )
         self.session_id = session_id
 
-    
     def demo_answer(self, prompt, context: str):
         """
         Демонстрационный ответ на запрос (с контекстом)
@@ -57,9 +57,19 @@ class Model(Connect_LLM, ContextManager):
         """
         pass
 
-    def pipeline(self, question: str, system_initial: Literal[
-        "add_context", "leading_questions", "result_message", "default", "answer_leading_questios", None
-    ] = None, embedded_context: str | None = None) -> str:
+    def pipeline(
+        self,
+        question: str,
+        system_initial: Literal[
+            "add_context",
+            "leading_questions",
+            "result_message",
+            "default",
+            "answer_leading_questios",
+            None,
+        ] = None,
+        embedded_context: str | None = None,
+    ) -> str:
         """
         Основной метод для генерации ответа на вопрос с использованием контекста.
         """
@@ -75,13 +85,9 @@ class Model(Connect_LLM, ContextManager):
             case "result_message":
                 sys_prompt = self.context_manager.init_result_message()
             case "answer_leading_questios":
-                sys_prompt = {
-                    'content': None
-                }
+                sys_prompt = {"content": None}
             case None:
-                sys_prompt = {
-                    'content': None
-                }
+                sys_prompt = {"content": None}
 
         try:
             prompt = self.context_manager.get_context_user()["content"] + question
