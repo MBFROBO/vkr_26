@@ -6,8 +6,8 @@ from celery import Celery
 from celery.schedules import crontab
 
 from .model import Embedding
-from .database import crud_init
-
+from .database import crud_init, Module_action, Module_triggers, Triggers, Actions
+from sqlalchemy import exc
 
 celery = Celery(__name__)
 celery.conf.broker_url = os.environ.get("CELERY_BROKER_URL", "redis://localhost:6379/0")
@@ -40,16 +40,64 @@ def embed_context(prompt: str):
     return {"type": "chunk list", "content": str(df["content"].ravel().tolist())}
 
 
+def triggers_updaete():
+    result = crud_init.read_module_triggers()
+    module_triggers = [Module_triggers.repr_dataframe(vals) for vals in result]
+
+    for idx, trigger in enumerate(module_triggers):
+        trigger["embedding"] = str(Embedding().to_embeddings(str(result[idx])))
+
+    insertable_triggers = [Triggers.sorted(_action) for _action in module_triggers]
+
+    def to_null(val):
+        if val == None:
+            return "Null"
+        else:
+            return val
+
+    for trigger in insertable_triggers:
+        try:
+            crud_init.create_triggers(tuple(map(to_null, trigger)))
+        except exc.IntegrityError:
+            print("Данные уже есть в базе")
+
+
+def actions_updaete():
+    result = crud_init.read_module_action()
+    module_actions = [Module_action.repr_dataframe(vals) for vals in result]
+
+    for idx, action in enumerate(module_actions):
+        action["embedding"] = str(Embedding().to_embeddings(str(result[idx])))
+
+    insertable_actions = [Actions.sorted(_action) for _action in module_actions]
+
+    def to_null(val):
+        if val == None:
+            return "Null"
+        else:
+            return val
+
+    for action in insertable_actions:
+        try:
+            crud_init.create_actions(tuple(map(to_null, action)))
+        except exc.IntegrityError:
+            print("Данные уже есть в базе")
+
+
 @celery.task(task_name="shedule_task", queue="Embed_worker")
 def shedule_task():
-    module_actions_data = crud_init.read_module_action()
-    module_triggers_data = crud_init.read_module_triggers()
+    """
+        Функция для актуализации данных в базе pgvector
+    """
+    triggers_updaete()
+    actions_updaete()
 
-    return {"actions":module_actions_data.__str__(), "triggers":module_triggers_data.__str__()}
+    return "OK"
+
 
 celery.conf.beat_schedule = {
-    'task-every-10-seconds': {
-        'task': 'project.worker_embedding.shedule_task',
-        'schedule': 30.0,  
+    "task-every-10-seconds": {
+        "task": "project.worker_embedding.shedule_task",
+        "schedule": 30.0,
     },
 }

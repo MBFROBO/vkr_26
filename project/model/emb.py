@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import torch
 
+from functools import wraps
 from typing import List, Tuple, Dict
 from .connect import Connect_LLM
 from sentence_transformers import SentenceTransformer
@@ -134,3 +135,4 @@ class Embedding(Connect_LLM):
         )
         res = df.sort_values("similarities", ascending=False).head(n)
         return res
+    

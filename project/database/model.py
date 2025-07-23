@@ -21,12 +21,26 @@ class Actions(pydantic.BaseModel):
         return cls.__table_name__
 
     @classmethod
-    def repr_col_names(cls):
+    def repr_col_names(cls) -> str:
         return f"({', '.join(cls.model_fields.keys())})"
     
     @classmethod
     def get_id_key(cls):
         return "id"
+    
+    @classmethod
+    def sorted(cls, data: Mapping[str, Any]) -> list:
+        """
+            Функция сортировки словаря по ключам в порядке следования в классе.
+        """
+        ordered_list = []
+        
+        for field in cls.model_fields.keys():
+            value = data.get(field)
+            ordered_list.append(value)
+
+        return ordered_list
+
     
 class Modules(pydantic.BaseModel):
     __table_name__ = "modules"
@@ -94,6 +108,19 @@ class Triggers(pydantic.BaseModel):
     @classmethod
     def get_id_key(cls):
         return "id"
+    
+    @classmethod
+    def sorted(cls, data: Mapping[str, Any]) -> list:
+        """
+            Функция сортировки словаря по ключам в порядке следования в классе.
+        """
+        ordered_list = []
+        
+        for field in cls.model_fields.keys():
+            value = data.get(field, "")
+            ordered_list.append(value)
+
+        return ordered_list
 
 
 class APIDocs(pydantic.BaseModel):
@@ -143,6 +170,15 @@ class Module_action(pydantic.BaseModel):
     @classmethod
     def get_id_key(cls):
         return "id"
+    
+    @classmethod
+    def repr_dataframe(cls, data) -> dict:
+        return {
+            k: v for k, v in zip(cls.model_fields.keys(), data)
+        }
+    
+   
+
 
 class Module_triggers(pydantic.BaseModel):
     __table_name__ = "module_trigger"
@@ -167,3 +203,15 @@ class Module_triggers(pydantic.BaseModel):
     @classmethod
     def get_id_key(cls):
         return "id"
+    
+    @classmethod
+    def repr_dataframe(cls, data) -> dict:
+        return {
+            k: v for k, v in zip(cls.model_fields.keys(), data)
+        }
+    
+    @classmethod
+    def prepare_to_insert(cls, data: Mapping[str, Any]) -> tuple:
+        return tuple(data.values())
+    
+    
