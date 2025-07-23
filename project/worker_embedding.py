@@ -42,12 +42,14 @@ def embed_context(prompt: str):
 
 @celery.task(task_name="shedule_task", queue="Embed_worker")
 def shedule_task():
-    print(f"Задача выполнена в {time.strftime('%Y-%m-%d %H:%M:%S')}")
-    return "OK"
+    module_actions_data = crud_init.read_module_action()
+    module_triggers_data = crud_init.read_module_triggers()
+
+    return {"actions":module_actions_data.__str__(), "triggers":module_triggers_data.__str__()}
 
 celery.conf.beat_schedule = {
     'task-every-10-seconds': {
         'task': 'project.worker_embedding.shedule_task',
-        'schedule': 10.0,  
+        'schedule': 30.0,  
     },
 }

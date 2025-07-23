@@ -1,20 +1,26 @@
-from .main import get_engine
+from .main import get_engine, get_enginge_modula
 from .model import (
     Actions,
     Triggers,
     APIDocs,
     Connections,
-    Modules
+    Modules,
+    Module_triggers,
+    Module_action
 )
 from .connect import BaseConnection
 # from sqlalchemy import text
 engine = get_engine()
+engine_modula = get_enginge_modula()
 
 conn_actions = BaseConnection(Actions, engine = engine)
 conn_triggers = BaseConnection(Triggers, engine = engine)
 conn_apidocs = BaseConnection(APIDocs, engine = engine)
 conn_connections = BaseConnection(Connections, engine = engine)
 conn_modules = BaseConnection(Modules, engine = engine)
+
+conn_module_action = BaseConnection(Module_action, engine=engine_modula)
+conn_module_trigger = BaseConnection(Module_triggers, engine=engine_modula)
 
 
 class crud:
@@ -102,11 +108,36 @@ class crud:
     def update_connections(self, data):
         return data
     
+    @conn_module_trigger.connect(validate=False)
+    def read_module_triggers(self):
+        return None
+    
+    @conn_module_action.connect(validate=False)
+    def read_module_action(self):
+        return None
 
     # Поиск по чанкам
 
     @conn_apidocs.connect(validate=False)
     def search_apidocs(self, embedding: list[float], k: int):
+        """
+            Функция векторного поиска по чанкам
+            embedding: list[float] - вектор для поиска
+            k: int - количество результатов
+        """
+        return [embedding, k]
+    
+    @conn_modules.connect(validate=False)
+    def search_actions(self, embedding: list[float], k: int):
+        """
+            Функция векторного поиска по чанкам
+            embedding: list[float] - вектор для поиска
+            k: int - количество результатов
+        """
+        return [embedding, k]
+    
+    @conn_modules.connect(validate=False)
+    def search_triggers(self, embedding: list[float], k: int):
         """
             Функция векторного поиска по чанкам
             embedding: list[float] - вектор для поиска

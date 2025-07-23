@@ -3,7 +3,7 @@ import uuid
 import random
 from sqlalchemy import Engine
 from project.database import crud
-from project.database import get_engine
+from project.database import get_engine, get_enginge_modula
 
 
 uid_id = uuid.uuid4()
@@ -145,6 +145,9 @@ def crud_fixture():
 
 def test_connect_db(crud_fixture):
     assert isinstance(get_engine(), Engine)
+
+def test_connect_modula():
+    assert isinstance(get_enginge_modula(), Engine)
 
 def test_table_actions_crud(crud_fixture):
     """

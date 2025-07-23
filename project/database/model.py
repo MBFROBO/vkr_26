@@ -4,14 +4,16 @@ from typing import Any, Mapping, Text
 
 class Actions(pydantic.BaseModel):
     __table_name__ = "actions"
+
     id: str
-    module_id: str
-    name: str
-    label: str
+    category: str
     description: str
-    method: str
-    endpoint: str
-    parameters: str
+    documentation_source: str
+    endpoint_url: str
+    handler_type: str
+    label: str
+    method_type: str
+    name: str
     embedding: list
 
     @classmethod
@@ -71,13 +73,15 @@ class Connections(pydantic.BaseModel):
 class Triggers(pydantic.BaseModel):
     __table_name__ = "triggers"
     id: str
-    module_id: str
-    name: str
+    category: str
     label: str
     description: str
-    event_type: str
-    payload_schema: str
+    type: str
     embedding: list
+    handler_type: str
+    webhook_subscribe_url: str
+    webhook_unsubscribe_url: str
+    name: str
 
     @classmethod
     def repr_table_name(cls):
@@ -101,6 +105,56 @@ class APIDocs(pydantic.BaseModel):
     content: Text
     embedding: list
     chunk_id: str
+
+    @classmethod
+    def repr_table_name(cls):
+        return cls.__table_name__
+
+    @classmethod
+    def repr_col_names(cls):
+        return f"({', '.join(cls.model_fields.keys())})"
+    
+    @classmethod
+    def get_id_key(cls):
+        return "id"
+
+
+class Module_action(pydantic.BaseModel):
+    __table_name__ = "module_action"
+
+    id: str
+    category: str
+    description: str
+    documentation_source: str
+    endpoint_url: str
+    handler_type: str
+    label: str
+    method_type: str
+    name: str
+
+    @classmethod
+    def repr_table_name(cls):
+        return cls.__table_name__
+
+    @classmethod
+    def repr_col_names(cls):
+        return f"({', '.join(cls.model_fields.keys())})"
+    
+    @classmethod
+    def get_id_key(cls):
+        return "id"
+
+class Module_triggers(pydantic.BaseModel):
+    __table_name__ = "module_trigger"
+    id: str
+    category: str
+    description: str
+    handler_type: str
+    label: str
+    name: str
+    type: str
+    webhook_subscribe_url: str
+    webhook_unsubscribe_url: str
 
     @classmethod
     def repr_table_name(cls):
