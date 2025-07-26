@@ -19,6 +19,12 @@ def text():
         Я хочу создать файл на google drive
         """
 
+@pytest.fixture(name = "text_action")
+def text_action():
+    return """
+        Я хочу создать новую задачу в CRM Bitrix24
+        """
+
 @pytest.fixture(name = 'crud_fixture')
 def crud_fixture():
     return crud()
@@ -71,3 +77,12 @@ def test_search_chunks(text, crud_fixture):
 
     print(df)
     print(df['content'].ravel())
+
+def test_search_actions(text_action, crud_fixture):
+
+    result_embedding = Embedding().to_embeddings(text_action)
+    crud_search = crud_fixture.search_actions(result_embedding, 5)
+
+    df = pd.DataFrame(crud_search)
+
+    print(df['description'], df['distance'])

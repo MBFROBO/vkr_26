@@ -14,10 +14,16 @@ from .worker import (
     generate_followup_questions,
     generate_result,
     celery,
-    demo
+    demo,
+    get_context,
 )
 
-from .worker_embedding import create_embedding, embed_context
+from .worker_embedding import (
+    create_embedding,
+    embed_context,
+    embed_actions,
+    embed_triggers,
+)
 from .datastruct import Texts
 
 app = FastAPI()
@@ -49,14 +55,15 @@ async def wait_for_result(task_id: str, timeout: int = 30, poll_interval: int = 
 async def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
+
 @app.post("/chat/demo", status_code=200)
 async def demo_chat(prompt: Texts = Form(...)):
     """
-        Демоентрационный чат
+    Демоентрационный чат
     """
     embed_context_ravel = None
     embeddings_id = embed_context.delay(prompt.text).id
-    
+
     try:
         embed_context_ravel = await wait_for_result(embeddings_id, poll_interval=1)
     except TimeoutError as e:
@@ -64,10 +71,9 @@ async def demo_chat(prompt: Texts = Form(...)):
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
 
-    task_id = demo.delay(prompt.text, embed_context_ravel['content']).id
+    task_id = demo.delay(prompt.text, embed_context_ravel["content"]).id
 
     return {"type": "task", "id": task_id}
-
 
 
 @app.post("/create_session", status_code=200)
@@ -81,7 +87,6 @@ async def create_session():
         "session_id": "123e4567-e89b-12d3-a456-426614174000"
     }
     ```
-
     """
     task_id = create_task.delay().id
     try:
@@ -109,8 +114,6 @@ async def func_start_chat(session_id: str, request: Request):
     return {"type": "task", "message": result}
 
 
-
-
 @app.post("/chat/leading_questions/{session_id}", status_code=200)
 async def func_leading_questions(
     session_id: str, prompt: Annotated[str | None, Form()] = None
@@ -121,15 +124,17 @@ async def func_leading_questions(
 
     embed_context_ravel = None
     embeddings_id = embed_context.delay(prompt).id
-    
+
     try:
         embed_context_ravel = await wait_for_result(embeddings_id, poll_interval=1)
     except TimeoutError as e:
         return JSONResponse({"error": str(e)}, status_code=500)
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
-    
-    task_id = generate_followup_questions.delay(session_id, prompt, embed_context_ravel.get('content')).id
+
+    task_id = generate_followup_questions.delay(
+        session_id, prompt, embed_context_ravel.get("content")
+    ).id
 
     return {"type": "task", "id": task_id}
 
@@ -163,7 +168,9 @@ async def answ_for_questions(
 
 
 @app.post("/chat/add_context/{session_id}", status_code=200)
-async def add_context_task(session_id: str, correction: Annotated[str | None, Form()] = None):
+async def add_context_task(
+    session_id: str, correction: Annotated[str | None, Form()] = None
+):
     """Генерируем саммари по UUID сессии"""
 
     task_id = add_context.delay(session_id, correction).id
@@ -176,8 +183,23 @@ async def generate_result_message(session_id: str):
     """
     Генерируем ответ ассистента по UUID сессии
     """
+    current_context = await wait_for_result(
+        get_context.delay(session_id).id, poll_interval=1
+    )
 
-    task_id = generate_result.delay(session_id).id
+    actions = embed_actions.delay(current_context).id
+    triggers = embed_triggers.delay(current_context).id
+
+    try:
+        _actions = await wait_for_result(actions, poll_interval=1)
+        _triggers = await wait_for_result(triggers, poll_interval=1)
+    except TimeoutError as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    except Exception as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    
+    task_id = generate_result.delay(session_id, actions = _actions['content'], 
+                                    triggers = _triggers['content']).id
 
     return {"type": "task", "id": task_id}
 

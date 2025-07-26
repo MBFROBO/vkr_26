@@ -1,4 +1,4 @@
-import os, re
+import os, re, json
 from .model import Model
 from .session import session_object
 from celery import Celery
@@ -24,6 +24,7 @@ celery.conf.result_backend = os.environ.get(
     8. Получение ответа от ассистента
 """
 
+
 def extract_questions_dict(text: str) -> dict:
     pattern = r"(\d+)\.\s*(.*?)(?=\d+\.|$)"
     matches = re.findall(pattern, text, re.DOTALL)
@@ -32,14 +33,28 @@ def extract_questions_dict(text: str) -> dict:
         for num, txt in matches
     }
 
-@celery.task(name="create_task", queue = "AI_worker")
+
+@celery.task(name="get_context", queue="AI_worker")
+def get_context(session_id: str) -> dict:
+    """
+    Получаем контекст пользователя по session_id
+    """
+    model = session_object.get_session(session_id)
+    if model is None:
+        return {"type": "init", "content": "Сессия не найдена."}
+
+    context = model.context_manager.get_context_user()
+    return {"type": "context", "content": context}
+
+
+@celery.task(name="create_task", queue="AI_worker")
 def create_task():
     model = Model()
     session_id = session_object.create_session(model)
     return {"session_id": str(session_id)}
 
 
-@celery.task(name="start_chat", queue = "AI_worker")
+@celery.task(name="start_chat", queue="AI_worker")
 def start_chat(session_id: str) -> dict:
     """
     Начало сессии чата с пользователем.
@@ -51,36 +66,41 @@ def start_chat(session_id: str) -> dict:
     return {"type": "init", "content": message}
 
 
-@celery.task(name="generate_followup_questions", queue = "AI_worker")
-def generate_followup_questions(session_id: str, prompt: str, embed_model_context: str) -> dict:
-    questions = session_object.get_session(session_id).pipeline(prompt, 'leading_questions')
+@celery.task(name="generate_followup_questions", queue="AI_worker")
+def generate_followup_questions(
+    session_id: str, prompt: str, embed_model_context: str
+) -> dict:
+    questions = session_object.get_session(session_id).pipeline(
+        prompt, "leading_questions"
+    )
     return extract_questions_dict(questions)
 
 
-@celery.task(name="add_context", queue = "AI_worker")
+@celery.task(name="add_context", queue="AI_worker")
 def add_context(session_id: str, correct: str) -> dict:
-    new_result = session_object.get_session(session_id).pipeline(correct, 'add_context')
+    new_result = session_object.get_session(session_id).pipeline(correct, "add_context")
     return {"type": "add_context", "content": new_result}
 
 
-@celery.task(name="generate_answer", queue = "AI_worker")
+@celery.task(name="generate_answer", queue="AI_worker")
 def generate_answer(session_id: str, prompt: str) -> dict:
-    answer = session_object.get_session(session_id).pipeline(prompt,'answer_leading_questios')
+    answer = session_object.get_session(session_id).pipeline(
+        prompt, "answer_leading_questios"
+    )
     return {"type": "answer", "content": answer}
 
 
-@celery.task(name="generate_result", queue = "AI_worker")
-def generate_result(session_id: str) -> dict:
-    reslut = session_object.get_session(session_id).pipeline("", 'result_message')
+@celery.task(name="generate_result", queue="AI_worker")
+def generate_result(session_id: str, triggers: list, actions: list) -> dict:
+    reslut = session_object.get_session(session_id).pipeline(
+        "", "result_message", triggers=triggers, actions=actions
+    )
     return {"type": "result", "content": reslut}
 
 
-@celery.task(name="demo", queue = "AI_worker")
+@celery.task(name="demo", queue="AI_worker")
 def demo(prompt: str, context: str) -> dict:
     model = Model()
     answer = model.demo_answer(prompt, context)
-    
+
     return {"type": "demo", "content": answer}
-
-
-    

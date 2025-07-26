@@ -127,7 +127,7 @@ class crud:
         """
         return [embedding, k]
     
-    @conn_modules.connect(validate=False)
+    @conn_actions.connect(validate=False)
     def search_actions(self, embedding: list[float], k: int):
         """
             Функция векторного поиска по чанкам
@@ -136,7 +136,7 @@ class crud:
         """
         return [embedding, k]
     
-    @conn_modules.connect(validate=False)
+    @conn_triggers.connect(validate=False)
     def search_triggers(self, embedding: list[float], k: int):
         """
             Функция векторного поиска по чанкам

@@ -1,6 +1,5 @@
 /venv
 /.mypy_cache
-/.vscode
 /.pytest_cache
 
 /embedding_model/.mypy_cache

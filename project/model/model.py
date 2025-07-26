@@ -69,13 +69,18 @@ class Model(Connect_LLM, ContextManager):
             None,
         ] = None,
         embedded_context: str | None = None,
+        triggers: dict | None = None,
+        actions: dict | None = None,
     ) -> str:
         """
         Основной метод для генерации ответа на вопрос с использованием контекста.
         """
 
         if embedded_context:
-            self.context_manager.get_context_user()["content"] += embedded_context
+            context = (
+                self.context_manager.get_context_user()["content"] + embedded_context
+            )
+            self.context_manager.update_context_user(context)
 
         match system_initial:
             case "add_context":
@@ -83,7 +88,7 @@ class Model(Connect_LLM, ContextManager):
             case "leading_questions":
                 sys_prompt = self.context_manager.init_leading_questions()
             case "result_message":
-                sys_prompt = self.context_manager.init_result_message()
+                sys_prompt = self.context_manager.init_result_message(triggers, actions)
             case "answer_leading_questios":
                 sys_prompt = {"content": None}
             case None:
@@ -91,6 +96,7 @@ class Model(Connect_LLM, ContextManager):
 
         try:
             prompt = self.context_manager.get_context_user()["content"] + question
+            self.context_manager.update_context_user(prompt)
         except KeyError:
             raise KeyError(
                 "Контекст пользователя не найден. Убедитесь, что сессия и контекст инициализированы."

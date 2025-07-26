@@ -289,7 +289,7 @@ def test_table_modules_actions_crud(crud_fixture, embeddings):
     module_actions = [Module_action.repr_dataframe(vals) for vals in result]
 
     for idx, action in enumerate(module_actions):
-        action['embedding'] = str(embeddings.to_embeddings(str(result[idx])))
+        action['embedding'] = str(embeddings.to_embeddings(" ".join([action[]])))
 
     insertable_actions = [Actions.sorted(_action) for _action in module_actions]
 

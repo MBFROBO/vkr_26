@@ -6,15 +6,16 @@ class Actions(pydantic.BaseModel):
     __table_name__ = "actions"
 
     id: str
+    embedding: list
     category: str
     description: str
-    documentation_source: str
     endpoint_url: str
-    handler_type: str
     label: str
     method_type: str
     name: str
-    embedding: list
+    module_description: str
+    module_label: str
+    module_name: str
 
     @classmethod
     def repr_table_name(cls):
@@ -86,16 +87,17 @@ class Connections(pydantic.BaseModel):
 
 class Triggers(pydantic.BaseModel):
     __table_name__ = "triggers"
+    
     id: str
-    category: str
-    label: str
-    description: str
-    type: str
     embedding: list
-    handler_type: str
-    webhook_subscribe_url: str
-    webhook_unsubscribe_url: str
+    category: str
+    description: str
+    label: str
     name: str
+    module_description: str
+    module_label: str
+    module_name: str
+    
 
     @classmethod
     def repr_table_name(cls):
@@ -147,17 +149,18 @@ class APIDocs(pydantic.BaseModel):
 
 
 class Module_action(pydantic.BaseModel):
-    __table_name__ = "module_action"
+    __table_name__ = "module_action_view"
 
     id: str
     category: str
     description: str
-    documentation_source: str
     endpoint_url: str
-    handler_type: str
     label: str
     method_type: str
     name: str
+    module_description: str
+    module_label: str
+    module_name: str
 
     @classmethod
     def repr_table_name(cls):
@@ -181,16 +184,15 @@ class Module_action(pydantic.BaseModel):
 
 
 class Module_triggers(pydantic.BaseModel):
-    __table_name__ = "module_trigger"
+    __table_name__ = "modulea_trigger_view"
     id: str
     category: str
     description: str
-    handler_type: str
     label: str
     name: str
-    type: str
-    webhook_subscribe_url: str
-    webhook_unsubscribe_url: str
+    module_description: str
+    module_label: str
+    module_name: str
 
     @classmethod
     def repr_table_name(cls):

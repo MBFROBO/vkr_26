@@ -40,6 +40,56 @@ def embed_context(prompt: str):
     return {"type": "chunk list", "content": str(df["content"].ravel().tolist())}
 
 
+@celery.task(task_name="embed_actions", queue="Embed_worker")
+def embed_actions(prompt: dict[dict]):
+    """
+    Составляем эмбеддинговый контекст для actions
+    """
+
+    result_embedding = Embedding().to_embeddings(prompt["content"]["content"])
+    crud_search = crud_init.search_actions(result_embedding, 5)
+
+    df = pd.DataFrame(crud_search)
+    df = df.loc[
+        :,
+        [
+            "id",
+            "description",
+            "label",
+            "name",
+            "module_description",
+            "module_name",
+            "endpoint_url",
+        ],
+    ]
+    return {"type": "chunk list", "content": df.to_dict(orient="records")}
+
+
+@celery.task(task_name="embed_triggers", queue="Embed_worker")
+def embed_triggers(prompt: dict[dict]):
+    """
+    Составляем эмбеддинговый контекст для triggers
+    """
+
+    result_embedding = Embedding().to_embeddings(prompt["content"]["content"])
+    crud_search = crud_init.search_triggers(result_embedding, 5)
+
+    df = pd.DataFrame(crud_search)
+    df = df.loc[
+        :,
+        [
+            "id",
+            "description",
+            "label",
+            "name",
+            "module_description",
+            "module_label",
+            "module_name",
+        ],
+    ]
+    return {"type": "chunk list", "content": df.to_dict(orient="records")}
+
+
 def triggers_updaete():
     result = crud_init.read_module_triggers()
     module_triggers = [Module_triggers.repr_dataframe(vals) for vals in result]
@@ -87,7 +137,7 @@ def actions_updaete():
 @celery.task(task_name="shedule_task", queue="Embed_worker")
 def shedule_task():
     """
-        Функция для актуализации данных в базе pgvector
+    Функция для актуализации данных в базе pgvector
     """
     triggers_updaete()
     actions_updaete()
@@ -98,6 +148,6 @@ def shedule_task():
 celery.conf.beat_schedule = {
     "task-every-10-seconds": {
         "task": "project.worker_embedding.shedule_task",
-        "schedule": 30.0,
+        "schedule": crontab(0, 0),
     },
 }
