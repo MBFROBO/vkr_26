@@ -43,7 +43,7 @@ class Model(Connect_LLM, ContextManager):
                     },
                     {"role": "user", "content": prompt},
                 ],
-                temperature=0.7,
+                temperature=0.4,
             )
             answer = response.choices[0].message.content.strip()
 

@@ -1,6 +1,5 @@
 import os
 import requests
-import time
 import pandas as pd
 from celery import Celery
 from celery.schedules import crontab
@@ -56,10 +55,8 @@ def embed_actions(prompt: dict[dict]):
             "id",
             "description",
             "label",
-            "name",
-            "module_description",
             "module_name",
-            "endpoint_url",
+            "parentmoduleid"
         ],
     ]
     return {"type": "chunk list", "content": df.to_dict(orient="records")}
@@ -81,10 +78,8 @@ def embed_triggers(prompt: dict[dict]):
             "id",
             "description",
             "label",
-            "name",
-            "module_description",
             "module_label",
-            "module_name",
+            "parentmoduleid"
         ],
     ]
     return {"type": "chunk list", "content": df.to_dict(orient="records")}
@@ -100,7 +95,7 @@ def triggers_updaete():
     insertable_triggers = [Triggers.sorted(_action) for _action in module_triggers]
 
     def to_null(val):
-        if val == None:
+        if val is None:
             return "Null"
         else:
             return val
@@ -122,7 +117,7 @@ def actions_updaete():
     insertable_actions = [Actions.sorted(_action) for _action in module_actions]
 
     def to_null(val):
-        if val == None:
+        if val is None:
             return "Null"
         else:
             return val

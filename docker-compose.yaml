@@ -1,4 +1,3 @@
-version: '3.8'
 services:
 
     web:
@@ -14,11 +13,11 @@ services:
         depends_on:
             - redis
 
-    embeddings_server:
-        # build: embedding_model/
-        image: anikdote/ai_agent-worker-embeddings:latest
-        ports:
-            - 8005:9010
+    # embeddings_server:
+    #     # build: embedding_model/
+    #     image: anikdote/ai_agent-worker-embeddings:latest
+    #     ports:
+    #         - 8005:9010
 
     worker:
         build: .
@@ -51,11 +50,11 @@ services:
         volumes:
             - ./project:/usr/src/app/project
         depends_on:
-        - redis
-        - web
+            - redis
+            - web
         environment:
-        - CELERY_BROKER_URL=redis://redis:6379/0
-        - CELERY_RESULT_BACKEND=redis://redis:6379/0
+            - CELERY_BROKER_URL=redis://redis:6379/0
+            - CELERY_RESULT_BACKEND=redis://redis:6379/0
         
 
     redis:

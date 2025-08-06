@@ -24,6 +24,17 @@ celery.conf.result_backend = os.environ.get(
     8. Получение ответа от ассистента
 """
 
+def parse_json(json_string: str) -> dict:
+    # Исправляем кавычки
+    s_fixed = json_string.replace("{'", '{"') \
+                .replace("': '", '": "') \
+                .replace("', '", '", "') \
+                .replace("'}", '"}') \
+                .replace("\\n", "") \
+                .replace("\\", "")
+
+    data = json.loads(s_fixed)
+    return data
 
 def extract_questions_dict(text: str) -> dict:
     pattern = r"(\d+)\.\s*(.*?)(?=\d+\.|$)"
@@ -95,7 +106,7 @@ def generate_result(session_id: str, triggers: list, actions: list) -> dict:
     reslut = session_object.get_session(session_id).pipeline(
         "", "result_message", triggers=triggers, actions=actions
     )
-    return {"type": "result", "content": reslut}
+    return {"type": "result", "content": parse_json(reslut)}
 
 
 @celery.task(name="demo", queue="AI_worker")

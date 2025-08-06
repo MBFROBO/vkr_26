@@ -57,32 +57,39 @@ class ContextTemplate:
             "content": """
                 Сформируй ответ в формате JSON для автоматизации процесса на основе контекста и ответов пользователя:
                 
-                Инструкции:
-                1. **Выбор модулей**:
-                - Триггер: Найди в trigger запись с type="WEBHOOK" и label="Получены данные из формы"
+                Пример пользовательского запроса и твоих действий:
+
+                    - Если пользователь хочет реагировать на какие то события, например на заполнение формы в
+                    Tilda, то нужно выбрать подходящий триггер из таблицы triggers с соответствующим {{tirgger.name}}
+                    {{trigger.module_label}} и в поле handler_id записать {{trigger.id}}.
+
+                    - Если пользователь хочет создать сделку из формы на сайте, то нужно выбрать подходящий action
+                    из таблицы actions с соответствующим {{action.name}} {{action.module_label}} и в поле handler_id
+
+                    - Нужно связать триггеры и действия в последовательности друг за другом в логической последовательности,
+                    для этого нужно использовать поле nextStepId предыдущего шага id в следующем шаге. Если следующий
+                    шаг последний, то поле nextStepId пустое.
 
                 triggers = %s
 
-                - Действие: Найди в module_action запись с type="CREATE_DEAL" и crm="{{selected_crm}}"
-
                 actions = %s
                 
-                2. **Шаги**:
+                2. Пример шаблона поля steps:
                 [
                     {
-                        "id": "{{trigger.id}}",
+                        "id": "{{random.UUID4}}",
                         "type": "TRIGGER_WEBHOOK",
                         "parentModuleId": "{{trigger.parent_id}}",
-                        "handlerId": "{{trigger.handler_id}}",
-                        "source": "webhook:CUSTOM_WEBHOOK",
+                        "handlerId": "{{trigger.id}}",
+                        "source": "webhook:{{triggers.name}}",
                         "nextStepId": ["{{action.id}}"]
                     },
                     {
-                        "id": "{{action.id}}",
+                        "id": "{{random.UUID4}}",
                         "type": "ACTION",
                         "parentModuleId": "{{action.parent_id}}",
-                        "handlerId": "{{action.handler_id}}",
-                        "source": "{{crm}}:create_deal",
+                        "handlerId": "{{action.id}}",
+                        "source": "{{action.module_name}}:{{action.neme}}",
                         "parametersConfiguration": {
                             "FIELDS": {
                                 "TITLE": "{{form_title_pattern}}"
@@ -114,7 +121,9 @@ class ContextTemplate:
                     "steps": [...],
                     "edges": [...]
                 }
-                Выведи только json - ответ, без лишнего текста.
+
+
+                Выведи только json, без лишнего текста.
                 
             """.replace("    ", "") % ("".join(triggers.__str__()), "".join(actions.__str__()))
         }

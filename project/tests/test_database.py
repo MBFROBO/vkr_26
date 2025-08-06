@@ -276,7 +276,7 @@ def test_table_modules_triggers_crud(crud_fixture, embeddings):
     insertable_triggers = [Triggers.sorted(_action) for _action in module_triggers]
 
     def to_null(val):
-        if val == None:
+        if val is None:
             return 'Null'
         else:
             return val
@@ -284,20 +284,22 @@ def test_table_modules_triggers_crud(crud_fixture, embeddings):
     for trigger in insertable_triggers:
         crud_fixture.create_triggers(tuple(map(to_null, trigger)))
 
+
 def test_table_modules_actions_crud(crud_fixture, embeddings):
     result = crud_fixture.read_module_action()
     module_actions = [Module_action.repr_dataframe(vals) for vals in result]
 
     for idx, action in enumerate(module_actions):
-        action['embedding'] = str(embeddings.to_embeddings(" ".join([action[]])))
+        action["embedding"] = str(Embedding().to_embeddings(str(result[idx])))
 
     insertable_actions = [Actions.sorted(_action) for _action in module_actions]
 
     def to_null(val):
-        if val == None:
-            return 'Null'
+        if val is None:
+            return "Null"
         else:
             return val
-        
+
     for action in insertable_actions:
         crud_fixture.create_actions(tuple(map(to_null, action)))
+
