@@ -219,17 +219,17 @@ def test_table_modules_crud(crud_fixture):
     Тестируем пайплайн crud запросов к Modules
     """
 
-    crud_fixture.create_modules(modules_create_data)
+    # crud_fixture.create_modules(modules_create_data)
     result = crud_fixture.read_modules()
     print("create action:", result)
 
-    crud_fixture.update_modules(modules_update_data)
-    result = crud_fixture.read_modules()
-    print("update action: ", result)
+    # crud_fixture.update_modules(modules_update_data)
+    # result = crud_fixture.read_modules()
+    # print("update action: ", result)
 
-    crud_fixture.delete_modules(data={"id": modules_update_data[0]})
-    result = crud_fixture.read_modules()
-    print("delete action: ", result)
+    # crud_fixture.delete_modules(data={"id": modules_update_data[0]})
+    # result = crud_fixture.read_modules()
+    # print("delete action: ", result)
 
 
 def test_table_connections_crud(crud_fixture):

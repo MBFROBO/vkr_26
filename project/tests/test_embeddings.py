@@ -4,7 +4,6 @@ import pandas as pd
 
 import numpy as np
 import pytest
-from project.worker_embedding import create_embedding
 import requests
 
 

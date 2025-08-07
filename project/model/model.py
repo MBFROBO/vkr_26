@@ -1,27 +1,28 @@
-from .connect import Connect_LLM
 from typing import Literal
-
-# from .emb import Embedding
+from .connect import Connect_LLM
 from .context import ContextManager, ContextTemplate
 from .settings import MODEL_NAME
-# from transformers import AutoTokenizer
 
 
 class Model(Connect_LLM, ContextManager):
     """Класс для работы с моделью LLM для генерации ответов на вопросы по контексту."""
 
     def __init__(self, session_id: str = None):
-        # self.tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
         self.model_llm = Connect_LLM()._connect()
         self.model_name = MODEL_NAME
-
-        # emb = Embedding()
-        # self.chunks, self.embeddings = emb.chunks, emb.embeddings
 
         self.context_manager: ContextTemplate = ContextManager().create_context(
             session_id
         )
         self.session_id = session_id
+
+    def history(self):
+        return ";".join(
+            [
+                ("user", self.context_manager.get_context_user()).__str__(),
+                ("assistant", self.context_manager.get_context_assistant()).__str__(),
+            ]
+        )
 
     def demo_answer(self, prompt, context: str):
         """
@@ -71,6 +72,7 @@ class Model(Connect_LLM, ContextManager):
         embedded_context: str | None = None,
         triggers: dict | None = None,
         actions: dict | None = None,
+        modules: dict | None = None,
     ) -> str:
         """
         Основной метод для генерации ответа на вопрос с использованием контекста.
@@ -84,11 +86,15 @@ class Model(Connect_LLM, ContextManager):
 
         match system_initial:
             case "add_context":
-                sys_prompt = self.context_manager.add_context()
+                sys_prompt = self.context_manager.add_context(
+                    triggers=triggers, actions=actions, modules=modules
+                )
             case "leading_questions":
                 sys_prompt = self.context_manager.init_leading_questions()
             case "result_message":
-                sys_prompt = self.context_manager.init_result_message(triggers, actions)
+                sys_prompt = self.context_manager.init_result_message(
+                    triggers=triggers, actions=actions
+                )
             case "answer_leading_questios":
                 sys_prompt = {"content": None}
             case None:
@@ -103,7 +109,7 @@ class Model(Connect_LLM, ContextManager):
             )
         return self.generate_answer_openai(prompt, sys_prompt)
 
-    def generate_answer_openai(self, prompt: dict, system: dict):
+    def generate_answer_openai(self, prompt: dict, system: dict) -> str:
         try:
             response = self.model_llm.chat.completions.create(
                 model=self.model_name,
@@ -120,7 +126,7 @@ class Model(Connect_LLM, ContextManager):
                     },
                     {"role": "user", "content": prompt},
                 ],
-                temperature=0.7,
+                temperature=0.4,
             )
             answer = response.choices[0].message.content.strip()
 

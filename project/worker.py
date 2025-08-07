@@ -24,17 +24,21 @@ celery.conf.result_backend = os.environ.get(
     8. Получение ответа от ассистента
 """
 
+
 def parse_json(json_string: str) -> dict:
     # Исправляем кавычки
-    s_fixed = json_string.replace("{'", '{"') \
-                .replace("': '", '": "') \
-                .replace("', '", '", "') \
-                .replace("'}", '"}') \
-                .replace("\\n", "") \
-                .replace("\\", "")
+    s_fixed = (
+        json_string.replace("{'", '{"')
+        .replace("': '", '": "')
+        .replace("', '", '", "')
+        .replace("'}", '"}')
+        .replace("\\n", "")
+        .replace("\\", "")
+    )
 
     data = json.loads(s_fixed)
     return data
+
 
 def extract_questions_dict(text: str) -> dict:
     pattern = r"(\d+)\.\s*(.*?)(?=\d+\.|$)"
@@ -88,8 +92,13 @@ def generate_followup_questions(
 
 
 @celery.task(name="add_context", queue="AI_worker")
-def add_context(session_id: str, correct: str) -> dict:
-    new_result = session_object.get_session(session_id).pipeline(correct, "add_context")
+def add_context(
+    session_id: str, correct: str, triggers: list, actions: list, modules: list
+) -> dict:
+    new_result = session_object.get_session(session_id).pipeline(
+        correct, "add_context", triggers = triggers, 
+        actions = actions, modules = modules
+    )
     return {"type": "add_context", "content": new_result}
 
 
@@ -108,6 +117,13 @@ def generate_result(session_id: str, triggers: list, actions: list) -> dict:
     )
     return {"type": "result", "content": parse_json(reslut)}
 
+@celery.task(name = "get_context_api", queue = "AI_worker")
+def get_context_api(session_id: str) -> dict:
+    result = session_object.get_session(session_id).history()
+    return {
+        "type": "context",
+        "content":result
+    }
 
 @celery.task(name="demo", queue="AI_worker")
 def demo(prompt: str, context: str) -> dict:

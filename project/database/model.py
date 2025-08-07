@@ -1,5 +1,5 @@
 import pydantic
-from typing import Any, Mapping, Text
+from typing import Any, Mapping, Text, Optional
 
 
 class BaseMethods(pydantic.BaseModel):
@@ -61,12 +61,17 @@ class Actions(BaseMethods):
 class Modules(BaseMethods):
     __table_name__ = "modules"
     id: str
-    name: str
-    label: str
+    auth_type: Optional[str]
+    author_id: str
     description: str
-    auth_type: str
-    categories: str
-    embedding: list
+    icon_path: str
+    is_public: str
+    label: str
+    name: str
+    rest_api_base: Optional[str]
+    theme: str
+    webhook_base_url: Optional[str]
+    provider_id: Optional[str]
 
     @classmethod
     def get_id_key(cls):

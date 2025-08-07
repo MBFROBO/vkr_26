@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from .database import crud
 from .session import session_object
 from .worker import (
     create_task,
@@ -16,6 +17,7 @@ from .worker import (
     celery,
     demo,
     get_context,
+    get_context_api
 )
 
 from .worker_embedding import (
@@ -74,6 +76,19 @@ async def demo_chat(prompt: Texts = Form(...)):
     task_id = demo.delay(prompt.text, embed_context_ravel["content"]).id
 
     return {"type": "task", "id": task_id}
+
+@app.get("/chat/history/{session_id}", status_code=200)
+async def get_history(session_id: str):
+    task_id = get_context_api.delay(session_id).id
+    try:
+        result = await wait_for_result(task_id, poll_interval=1)
+    except TimeoutError as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    except Exception as e:
+        return JSONResponse({"error": str(e)}, status_code=500)
+    return JSONResponse(
+        {"history": result}
+    )
 
 
 @app.post("/create_session", status_code=200)
@@ -173,8 +188,11 @@ async def add_context_task(
 ):
     """Генерируем саммари по UUID сессии"""
 
-    task_id = add_context.delay(session_id, correction).id
+    actions = "".join(crud().read_actions().__str__())
+    triggers = "".join(crud().read_triggers().__str__())
+    modules = "".join(crud().read_modules().__str__())
 
+    task_id = add_context.delay(session_id, correction, triggers, actions, modules).id
     return {"type": "task", "id": task_id}
 
 

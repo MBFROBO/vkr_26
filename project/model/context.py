@@ -17,13 +17,14 @@ class ContextTemplate:
         context = {
             "role": "system",
             "content": """
-                Вы - помощник бизнес-аналитик. Ваша задача - определить проблему, которую хочет решить пользователь.
+                Вы - помощник бизнес-аналитик платформы modula ERP. Ваша задача - определить проблему, 
+                которую хочет решить пользователь.
                 Вы должны быть вежливы, профессиональны и предоставлять точные ответы на вопросы пользователя.
-                Вы должны избегать предположений и давать рекомендации только на основе предоставленной информации.
-            """,
+            """
+
         }
         return context
-    
+
     def init_leading_questions_answer(self):
         prompt = {
             "role": "system",
@@ -34,8 +35,6 @@ class ContextTemplate:
             """,
         }
         return prompt
-    
-    
 
     def init_leading_questions(self):
         prompt = {
@@ -66,6 +65,16 @@ class ContextTemplate:
                     - Если пользователь хочет создать сделку из формы на сайте, то нужно выбрать подходящий action
                     из таблицы actions с соответствующим {{action.name}} {{action.module_label}} и в поле handler_id
 
+                    - Поле {{StepNumber}} - это порядковый номер шага в логической последовательности, начинается с 1.
+                    
+                    - FIELDS - поле для заполнения полей в шаге, в котором нужно заполнить поля, где 
+                        {{type}} - тип поля, например сделка, задача и т.д.
+                        {{orderNum.field1}} и {{orderNum.field2}} - тип поля, где orderNum - порядковый номер шага родителя,
+                        напрмер, если пользователб создаёт сделку, то orderNum = 1 (так как первый шаг - вебхук), 
+                        а field1 и field2 - это поля, которые нужно заполнить в шаге, например, name и email.
+                        получаем запись {{1.name}} {{1.email}}
+
+
                     - Нужно связать триггеры и действия в последовательности друг за другом в логической последовательности,
                     для этого нужно использовать поле nextStepId предыдущего шага id в следующем шаге. Если следующий
                     шаг последний, то поле nextStepId пустое.
@@ -81,6 +90,7 @@ class ContextTemplate:
                         "type": "TRIGGER_WEBHOOK",
                         "parentModuleId": "{{trigger.parent_id}}",
                         "handlerId": "{{trigger.id}}",
+                        "orderNum": {{StepNumber}},
                         "source": "webhook:{{triggers.name}}",
                         "nextStepId": ["{{action.id}}"]
                     },
@@ -88,11 +98,12 @@ class ContextTemplate:
                         "id": "{{random.UUID4}}",
                         "type": "ACTION",
                         "parentModuleId": "{{action.parent_id}}",
+                        "orderNum": {{StepNumber}},
                         "handlerId": "{{action.id}}",
                         "source": "{{action.module_name}}:{{action.neme}}",
                         "parametersConfiguration": {
                             "FIELDS": {
-                                "TITLE": "{{form_title_pattern}}"
+                                "TITLE": "{{Type}} {{orderNum.field1}} {{orderNum.field2}}",
                             }
                         }
                     }
@@ -125,23 +136,38 @@ class ContextTemplate:
 
                 Выведи только json, без лишнего текста.
                 
-            """.replace("    ", "") % ("".join(triggers.__str__()), "".join(actions.__str__()))
+            """.replace("    ", "")
+            % ("".join(triggers.__str__()), "".join(actions.__str__())),
         }
 
         return prompt
-    
-    def add_context(self):
-        prompt = {
+
+    def add_context(self, actions: list, triggers: list, modules: list) -> str:
+        context = {
             "role": "system",
             "content": """
-                Пользователь добавляет уточнение к контексту
-                Используй его и создай новую последовательность инструкций для решения задачи
-                пользователя.
+                Вы - помощник бизнес-аналитик платформы modula ERP. Ваша задача - определить проблему, 
+                которую хочет решить пользователь.
+                Вы должны быть вежливы, профессиональны и предоставлять точные ответы на вопросы пользователя.
+                Вы должны избегать предположений и давать рекомендации только на основе предоставленной информации.
+                В своих рассуждениях используйте только информацию, которая есть в контексте баз данных actions, triggers, modules.
+
+                actions = %s
+
+                triggers = %s
+
+                modules = %s
+
+                Если тебе достаточно данных, чтобы создать процесс для пользователя, то в конце выведи сообщение:
+                "Нажмите на кнопку 'Создать процесс' и я создам его для Вас."
             """
+            % (
+                "".join(actions.__str__()),
+                "".join(triggers.__str__()),
+                "".join(modules.__str__()),
+            ),
         }
-
-        return prompt
-
+        return context
 
     def __init_user_context(self):
         """
@@ -156,25 +182,24 @@ class ContextTemplate:
         """
         context = {"role": "assistant", "content": ""}
         return context
-    
 
     def update_context_system(self, context: str):
         """
         Обновляет системный контекст, добавляя новую информацию.
         """
-        self.context_system["content"] += (context + "\n")
+        self.context_system["content"] += context + "\n"
 
     def update_context_user(self, context: str):
         """
         Обновляет пользовательский контекст, добавляя новую информацию.
         """
-        self.context_user["content"] += (context + "\n")
+        self.context_user["content"] += context + "\n"
 
     def update_context_assistant(self, context: str):
         """
         Обновляет ассистентский контекст, добавляя новую информацию.
         """
-        self.context_assistant["content"] += (context + "\n")
+        self.context_assistant["content"] += context + "\n"
 
     def get_context_system(self) -> dict:
         """
@@ -220,7 +245,6 @@ class ContextManager:
     #     if context:
     #         return context.get_context_system()
     #     return None
-    
 
     # def get_context_user(self, session_id: str) -> dict:
     #     context = self.get_context(session_id)
