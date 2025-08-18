@@ -73,7 +73,7 @@ services:
 
     dashboard:
         build: .
-        command: celery --broker=redis://redis:6379/0 flower --port=5555
+        command: celery --broker=redis://redis:6379/0 flower --port=5555 --basic-auth="modula:modula-ai"
         ports:
             - 5556:5555
         environment:
