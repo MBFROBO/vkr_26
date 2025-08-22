@@ -26,7 +26,7 @@ conn_module_trigger = BaseConnection(Module_triggers, engine=engine_modula)
 class crud:
 
     @conn_actions.connect(validate=False)
-    def update_actions(self, data):
+    def upcodedate_actions(self, data):
         return data
     
     @conn_actions.connect(validate=False)

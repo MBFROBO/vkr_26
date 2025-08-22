@@ -1,0 +1,92 @@
+services:
+
+    web:
+        build: .
+        ports:
+            - 8004:8000
+        command: uvicorn project.main:app --host 0.0.0.0 --reload
+        volumes:
+            - ./project:/usr/src/app/project
+        environment:
+            - CELERY_BROKER_URL=redis://redis:6379/0
+            - CELERY_RESULT_BACKEND=redis://redis:6379/0
+        depends_on:
+            - redis
+        networks:
+            - shared_net
+
+    # embeddings_server:
+    #     # build: embedding_model/
+    #     image: anikdote/ai_agent-worker-embeddings:latest
+    #     ports:
+    #         - 8005:9010
+
+    worker:
+        build: .
+        command: celery -A project.worker.celery worker --loglevel=info --logfile=logs/celery.log  -n worker1 -Q AI_worker
+        volumes:
+            - ./project:/usr/src/app/project
+        environment:
+            - CELERY_BROKER_URL=redis://redis:6379/0
+            - CELERY_RESULT_BACKEND=redis://redis:6379/0
+        depends_on:
+            - web
+            - redis
+        networks:
+            - shared_net
+
+    worker-embeddings:
+        build: .
+        command: celery -A project.worker_embedding.celery worker --loglevel=info --logfile=logs/celery_w1.log -n worker2 -Q Embed_worker
+        volumes:
+            - ./project:/usr/src/app/project
+        environment:
+            - CELERY_BROKER_URL=redis://redis:6379/0
+            - CELERY_RESULT_BACKEND=redis://redis:6379/0
+        depends_on:
+            - web
+            - redis
+        networks:
+            - shared_net
+
+    celery-beat:
+        build: .
+        container_name: celery-beat
+        command: celery -A project.worker_embedding.celery beat --loglevel=info
+        volumes:
+            - ./project:/usr/src/app/project
+        depends_on:
+            - redis
+            - web
+        environment:
+            - CELERY_BROKER_URL=redis://redis:6379/0
+            - CELERY_RESULT_BACKEND=redis://redis:6379/0
+        networks:
+            - shared_net
+        
+
+    redis:
+        image: redis:7
+        networks:
+            - shared_net
+
+
+    dashboard:
+        build: .
+        command: celery --broker=redis://redis:6379/0 flower --port=5555 --basic-auth="modula:modula-ai"
+        ports:
+            - 5556:5555
+        environment:
+            - CELERY_BROKER_URL=redis://redis:6379/0
+            - CELERY_RESULT_BACKEND=redis://redis:6379/0
+        depends_on:
+            - web
+            - redis
+            - worker
+        networks:
+            - shared_net
+
+networks:
+    shared_net:
+        external: true
+        name: my-shared-network

@@ -113,7 +113,8 @@ def generate_answer(session_id: str, prompt: str) -> dict:
 @celery.task(name="generate_result", queue="AI_worker")
 def generate_result(session_id: str, triggers: list, actions: list) -> dict:
     reslut = session_object.get_session(session_id).pipeline(
-        "", "result_message", triggers=triggers, actions=actions
+        "Создай пайпалйн для Modula. Ответь ТОЛЬКО JSON. БЕЗ СЛОВ И ДРУГХ СТРУКТУР", 
+        "result_message", triggers=triggers, actions=actions
     )
     return {"type": "result", "content": parse_json(reslut)}
 
