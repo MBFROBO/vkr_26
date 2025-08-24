@@ -108,31 +108,31 @@ class Embedding(Connect_LLM):
                 }
                 f.write(json.dumps(struct, ensure_ascii=False) + "\n")
 
-    def create_embeddings(self, texts: List[Dict]) -> np.ndarray:
-        """
-        Создает эмбеддинги для списка текстов с использованием OpenAI API.
-        """
-        embeddings = []
-        for text in texts:
-            embedding = self.huggingface_embeddings(text["text"])
-            struct = {
-                "id": text.get("id", None),
-                "source": text.get("source", None),
-                "text": text["text"],
-                "embedding": np.array(embedding).ravel(),
-            }
-            embeddings.append(struct)
+    # def create_embeddings(self, texts: List[Dict]) -> np.ndarray:
+    #     """
+    #     Создает эмбеддинги для списка текстов с использованием OpenAI API.
+    #     """
+    #     embeddings = []
+    #     for text in texts:
+    #         embedding = self.huggingface_embeddings(text["text"])
+    #         struct = {
+    #             "id": text.get("id", None),
+    #             "source": text.get("source", None),
+    #             "text": text["text"],
+    #             "embedding": np.array(embedding).ravel(),
+    #         }
+    #         embeddings.append(struct)
 
-        return pd.DataFrame(embeddings)
+    #     return pd.DataFrame(embeddings)
 
-    def search_chunks_openai(self, df, product_description, n=3, pprint=True):
-        """
-        Выполняет поиск похожих документов на основе эмбеддингов с помощью OpenAI API.
-        """
-        embedding = self.openai_embeddings(product_description)
-        df["similarities"] = df.ada_embedding.apply(
-            lambda x: self.cosine_similarity(x, embedding)
-        )
-        res = df.sort_values("similarities", ascending=False).head(n)
-        return res
+    # def search_chunks_openai(self, df, product_description, n=3, pprint=True):
+    #     """
+    #     Выполняет поиск похожих документов на основе эмбеддингов с помощью OpenAI API.
+    #     """
+    #     embedding = self.openai_embeddings(product_description)
+    #     df["similarities"] = df.ada_embedding.apply(
+    #         lambda x: self.cosine_similarity(x, embedding)
+    #     )
+    #     res = df.sort_values("similarities", ascending=False).head(n)
+    #     return res
     

@@ -5,7 +5,16 @@ from celery import Celery
 from celery.schedules import crontab
 
 from .model import Embedding
-from .database import crud_init, Module_action, Module_triggers, Triggers, Actions
+from .database import (
+    crud_init,
+    Module_action,
+    Module_triggers,
+    Triggers,
+    Actions,
+    crud,
+    model,
+)
+from .parcelib import scrape_documentation
 from sqlalchemy import exc
 
 celery = Celery(__name__)
@@ -51,13 +60,7 @@ def embed_actions(prompt: dict[dict]):
     df = pd.DataFrame(crud_search)
     df = df.loc[
         :,
-        [
-            "id",
-            "description",
-            "label",
-            "module_name",
-            "parentmoduleid"
-        ],
+        ["id", "description", "label", "module_name", "parentmoduleid"],
     ]
     return {"type": "chunk list", "content": df.to_dict(orient="records")}
 
@@ -74,15 +77,34 @@ def embed_triggers(prompt: dict[dict]):
     df = pd.DataFrame(crud_search)
     df = df.loc[
         :,
-        [
-            "id",
-            "description",
-            "label",
-            "module_label",
-            "parentmoduleid"
-        ],
+        ["id", "description", "label", "module_label", "parentmoduleid"],
     ]
     return {"type": "chunk list", "content": df.to_dict(orient="records")}
+
+
+@celery.task(task_name="parcelib", queue="Embed_worker")
+def parse_documentation_page():
+    """
+    Функция для парсинга документации.
+    Если в векторной базе нет данных, то парсим help. и сохраняем в базу.
+    """
+    modula_database = crud().read_module_configuration()
+    for row in modula_database:
+        row_data = model.Module_trigger_doc.repr_dataframe(row)
+        vector_base_data = crud().read_modula_apidocs(module_id=row_data["id"])
+        if len(vector_base_data) == 0 and row_data["link"] is not None:
+            description = scrape_documentation(url=row_data["link"])
+            embedding = Embedding().to_embeddings(description["content"])
+            crud().create_modula_apidocs(
+                (
+                    str(row_data["id"]),
+                    row_data["link"],
+                    description["content"],
+                    embedding,
+                )
+            )
+
+    return "OK"
 
 
 def triggers_updaete():
@@ -141,8 +163,12 @@ def shedule_task():
 
 
 celery.conf.beat_schedule = {
-    "task-every-10-seconds": {
+    "update_triggers_actions": {
         "task": "project.worker_embedding.shedule_task",
         "schedule": crontab(0, 0),
+    },
+    "parse_documentation": {
+        "task": "project.worker_embedding.parse_documentation_page",
+        "schedule": crontab(0, 1),
     },
 }

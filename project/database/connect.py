@@ -187,29 +187,29 @@ class BaseConnection:
                 raise e
 
     def base_insert(self, values: tuple):
-        _result = None
         if len(values) != len(self.model_class.model_fields.keys()):
-            tb = sys.exc_info()[2]
-            bexc = BaseException()
-            bexc.add_note(f"""Длина значений не соответсвует числу фичей таблицы
-                          {values}
-                            {self.model_class.model_fields.keys()}""")
+            raise ValueError(
+                f"Длина значений не соответствует числу полей таблицы.\n"
+                f"Ожидалось: {len(self.model_class.model_fields.keys())}, получено: {len(values)}\n"
+                f"Значения: {values}"
+            )
 
-            raise bexc.with_traceback(tb)
+        column_names = self.model_class.repr_col_names()
+        placeholders = ", ".join([":p" + str(i) for i in range(len(values))])
+        query = f"""
+            INSERT INTO {self.model_class.repr_table_name()} {column_names}
+            VALUES ({placeholders})
+        """
+
         with Session(autoflush=False, bind=self.engine) as session:
             try:
-                _result = session.execute(
-                    text(f"""
-                        INSERT INTO {self.model_class.repr_table_name()} {self.model_class.repr_col_names()}
-                        VALUES {values};
-                    """)
-                )
-
+                params = {f"p{i}": val for i, val in enumerate(values)}
+                result = session.execute(text(query), params)
                 session.commit()
+                return result
             except Exception as e:
                 session.rollback()
                 raise e
-        return _result
 
     def base_update(self, values: tuple):
         _result = None

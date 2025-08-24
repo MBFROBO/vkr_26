@@ -1,4 +1,5 @@
 import pydantic
+from uuid import UUID
 from typing import Any, Mapping, Text, Optional
 
 
@@ -34,6 +35,26 @@ class BaseMethods(pydantic.BaseModel):
     @classmethod
     def prepare_to_insert(cls, data: Mapping[str, Any]) -> tuple:
         return tuple(data.values())
+    
+    @classmethod
+    def serialize_embedding(cls, embedding):
+        # Превращаем [0.1, -0.2, 0.3] → '{0.1,-0.2,0.3}'
+        values = ",".join(map(str, embedding))
+        return f"{{{values}}}"
+
+    
+class MululeApiDocs(BaseMethods):
+    __table_name__ = "api_docs_modula"
+
+    module_id: str | UUID
+    link: str
+    description: str
+    embedding: str
+
+    @classmethod
+    def get_id_key(cls):
+        return "module_id"
+    
 
 class Actions(BaseMethods):
     __table_name__ = "actions"
@@ -162,4 +183,19 @@ class Module_triggers(BaseMethods):
     @classmethod
     def get_id_key(cls):
         return "id"
-    
+
+
+class Module_trigger_doc(BaseMethods):
+    __table_name__ = "module_trigger_doc"
+    id: str | UUID
+    category: str
+    description: str
+    link: str
+    handler_type: str
+    label: str
+    name: str
+    type: str
+
+    @classmethod
+    def get_id_key(cls):
+        return "id"

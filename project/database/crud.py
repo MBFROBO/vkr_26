@@ -6,10 +6,12 @@ from .model import (
     Connections,
     Modules,
     Module_triggers,
-    Module_action
+    Module_action,
+    MululeApiDocs,
+    Module_trigger_doc
 )
 from .connect import BaseConnection
-# from sqlalchemy import text
+
 engine = get_engine()
 engine_modula = get_enginge_modula()
 
@@ -18,15 +20,50 @@ conn_triggers = BaseConnection(Triggers, engine = engine)
 conn_apidocs = BaseConnection(APIDocs, engine = engine)
 conn_connections = BaseConnection(Connections, engine = engine)
 conn_modules = BaseConnection(Modules, engine = engine)
+conn_modula_apidocs = BaseConnection(MululeApiDocs, engine=engine)
 
 conn_module_action = BaseConnection(Module_action, engine=engine_modula)
 conn_module_trigger = BaseConnection(Module_triggers, engine=engine_modula)
+conn_module_configuration = BaseConnection(Module_trigger_doc, engine=engine_modula)
 
 
 class crud:
 
+    @conn_module_configuration.connect(validate=False)
+    def read_module_configuration(self, id: str | None = None):
+        return None
+    
+    @conn_module_configuration.connect(validate=False)
+    def create_module_configuration(self, data):
+        return data
+    
+    @conn_module_configuration.connect(validate=False)
+    def delete_module_configuration(self, data):
+        return data
+    
+    @conn_module_configuration.connect(validate=False)
+    def update_module_configuration(self, data):
+        return data
+
+    @conn_modula_apidocs.connect(validate=False)
+    def read_modula_apidocs(self, module_id: str | None = None):
+        return None
+
+    @conn_modula_apidocs.connect(validate=False)
+    def create_modula_apidocs(self, data):
+        return data
+    
+    @conn_modula_apidocs.connect(validate=False)
+    def delete_modula_apidocs(self, data):
+        return data
+
+    @conn_modula_apidocs.connect(validate=False)
+    def update_modula_apidocs(self, data):
+        return data
+    
+
     @conn_actions.connect(validate=False)
-    def upcodedate_actions(self, data):
+    def update_actions(self, data):
         return data
     
     @conn_actions.connect(validate=False)
