@@ -27,17 +27,21 @@ celery.conf.result_backend = os.environ.get(
 
 def parse_json(json_string: str) -> dict:
     # Исправляем кавычки
-    s_fixed = (
-        json_string.replace("{'", '{"')
-        .replace("': '", '": "')
-        .replace("', '", '", "')
-        .replace("'}", '"}')
-        .replace("\\n", "")
-        .replace("\\", "")
-    )
+    try:
+        s_fixed = (
+            json_string.replace("{'", '{"')
+            .replace("': '", '": "')
+            .replace("', '", '", "')
+            .replace("'}", '"}')
+            .replace("\\n", "")
+            .replace("\\", "")
+        )
 
-    data = json.loads(s_fixed)
-    return data
+        data = json.loads(s_fixed)
+        return data
+    except json.JSONDecodeError:
+        return "Ошибка: Неверный формат JSON."
+    
 
 
 def extract_questions_dict(text: str) -> dict:
@@ -96,8 +100,7 @@ def add_context(
     session_id: str, correct: str, triggers: list, actions: list, modules: list
 ) -> dict:
     new_result = session_object.get_session(session_id).pipeline(
-        correct, "add_context", triggers = triggers, 
-        actions = actions, modules = modules
+        correct, "add_context", triggers=triggers, actions=actions, modules=modules
     )
     return {"type": "add_context", "content": new_result}
 
@@ -113,18 +116,21 @@ def generate_answer(session_id: str, prompt: str) -> dict:
 @celery.task(name="generate_result", queue="AI_worker")
 def generate_result(session_id: str, triggers: list, actions: list) -> dict:
     reslut = session_object.get_session(session_id).pipeline(
-        "Создай пайпалйн для Modula. Ответь ТОЛЬКО JSON. БЕЗ СЛОВ И ДРУГХ СТРУКТУР", 
-        "result_message", triggers=triggers, actions=actions
+        "Создай пайпалйн для Modula. СНАЧАЛА ВЫВЕДИ  JSON, затем $$$$ и ПОСЛЕ - ИНСТРУКЦИЮ\n",
+        "result_message",
+        triggers=triggers,
+        actions=actions,
+        embedding_doc_search=True,
     )
-    return {"type": "result", "content": parse_json(reslut)}
+    _json, _instruction = reslut.split("$$$$")
+    return {"type": "result", "content": parse_json(_json), "description": _instruction}
 
-@celery.task(name = "get_context_api", queue = "AI_worker")
+
+@celery.task(name="get_context_api", queue="AI_worker")
 def get_context_api(session_id: str) -> dict:
     result = session_object.get_session(session_id).history()
-    return {
-        "type": "context",
-        "content":result
-    }
+    return {"type": "context", "content": result}
+
 
 @celery.task(name="demo", queue="AI_worker")
 def demo(prompt: str, context: str) -> dict:

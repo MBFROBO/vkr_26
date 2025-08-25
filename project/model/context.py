@@ -49,6 +49,14 @@ class ContextTemplate:
         }
 
         return prompt
+    
+    def init_desribtions_of_process(self):
+        prompt = {
+            "role": "system",
+            "content": """
+                По заданной инструкции сформи
+            """
+        }
 
     def init_result_message(self, triggers: list, actions: list):
         prompt = {
@@ -113,8 +121,8 @@ class ContextTemplate:
                 [
                     {
                         "id": "{{edge.id}}",
-                        "source": "{{action.id}}",
-                        "target": "{{trigger.id}}",
+                        "source": "{{trigger.id}}",
+                        "target": "{{action.id}}",
                         "type": "gradient"
                     }
                 ]
@@ -133,9 +141,12 @@ class ContextTemplate:
                     "edges": [...]
                 }
 
-
-                Выведи только json, без лишнего текста. ЭТО ОЧЕНЬ ВАЖНО!
+                json, без лишнего текста. ЭТО ОЧЕНЬ ВАЖНО!
                 ЕСЛИ ОТПРАВИШЬ НЕ JSON, ТО НЕ ЗАПУСКАЕТСЯ АВТОМАТИКА.
+
+                ЗАТЕМ ЧЕРЕЗ $$$$ ВЫВЕДИ ИНСТРУКЦИЮ по интеграции для пользоватля на основе предоставленной информации
+                Замечание: не нужно показывать процесс создания в modula ERP, ведь он уже создан тобой. Тебе нужно
+                показать только действия, которые нужно совершить на другой платформе.
                 
             """.replace("    ", "")
             % ("".join(triggers.__str__()), "".join(actions.__str__())),

@@ -1,7 +1,11 @@
 from typing import Literal
 from .connect import Connect_LLM
 from .context import ContextManager, ContextTemplate
+from .emb import Embedding
+from project.database import crud
 from .settings import MODEL_NAME
+
+import pandas as pd
 
 
 class Model(Connect_LLM, ContextManager):
@@ -70,6 +74,7 @@ class Model(Connect_LLM, ContextManager):
             None,
         ] = None,
         embedded_context: str | None = None,
+        embedding_doc_search: bool = False,
         triggers: dict | None = None,
         actions: dict | None = None,
         modules: dict | None = None,
@@ -83,6 +88,17 @@ class Model(Connect_LLM, ContextManager):
                 self.context_manager.get_context_user()["content"] + embedded_context
             )
             self.context_manager.update_context_user(context)
+        
+        if embedding_doc_search:
+            vector_context = Embedding().to_embeddings(self.context_manager.get_context_user()["content"])
+            crud_search = crud().search_modula_apidocs(vector_context, 3)
+            df = pd.DataFrame(crud_search)
+            df = df.loc[
+                    :,
+                    ["description"],
+                ]
+            doc = df.to_dict(orient="records")
+            question = "Инструкции: " + "; ".join(doc.__str__()) + "\n" + question
 
         match system_initial:
             case "add_context":
@@ -126,7 +142,7 @@ class Model(Connect_LLM, ContextManager):
                     },
                     {"role": "user", "content": prompt},
                 ],
-                temperature=0.4,
+                temperature=0.3,
             )
             answer = response.choices[0].message.content.strip()
 

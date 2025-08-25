@@ -182,5 +182,9 @@ class crud:
         """
         return [embedding, k]
     
+    @conn_modula_apidocs.connect(validate=False)
+    def search_modula_apidocs(self, embedding: list[float], k: int):
+        return [embedding, k]
+    
 
 crud_init = crud()
