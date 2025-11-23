@@ -12,6 +12,8 @@ services:
             - CELERY_RESULT_BACKEND=redis://redis:6379/0
         depends_on:
             - redis
+        env_file:
+            - ./.env
         # networks:
         #     - shared_net
 
@@ -32,6 +34,9 @@ services:
         depends_on:
             - web
             - redis
+        env_file:
+            - ./.env
+        
         # networks:
         #     - shared_net
 
@@ -46,6 +51,8 @@ services:
         depends_on:
             - web
             - redis
+        env_file:
+            - ./.env
         # networks:
         #     - shared_net
 
@@ -61,6 +68,8 @@ services:
         environment:
             - CELERY_BROKER_URL=redis://redis:6379/0
             - CELERY_RESULT_BACKEND=redis://redis:6379/0
+        env_file:
+            - ./.env
         # networks:
         #     - shared_net
         
@@ -83,6 +92,8 @@ services:
             - web
             - redis
             - worker
+        env_file:
+            - ./.env
         # networks:
         #     - shared_net
 

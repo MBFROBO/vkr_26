@@ -1,12 +1,4 @@
-/venv
-/.mypy_cache
-/.pytest_cache
-
-/embedding_model/.mypy_cache
-/embedding_model/qwen3-embed-onnx
-/embedding_model/venv
-
-/project/pytest_cache
-*.pyc
-*__pycache*
-.DS_Store
+```
+# Backup files
+*.backup
+```
