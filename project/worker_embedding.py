@@ -13,6 +13,7 @@ from .database import (
     Actions,
     crud,
     model,
+    Module_Modules
 )
 from .parcelib import scrape_documentation
 from sqlalchemy import exc
@@ -106,6 +107,22 @@ def parse_documentation_page():
 
     return "OK"
 
+def modules_update():
+    result = crud_init.read_module_modules()
+    modules = [Module_Modules.repr_dataframe(vals) for vals in result]
+    insetable_modules = [Module_Modules.sorted(_module) for _module in modules]
+
+    def to_null(val):
+        if val is None:
+            return "Null"
+        else:
+            return val
+        
+    for module in insetable_modules:
+        try:
+            crud_init.create_modules(tuple(map(to_null, module)))
+        except exc.IntegrityError:
+            print("Данные уже есть в базе")
 
 def triggers_updaete():
     result = crud_init.read_module_triggers()
@@ -158,6 +175,7 @@ def shedule_task():
     """
     triggers_updaete()
     actions_updaete()
+    modules_update()
 
     return "OK"
 

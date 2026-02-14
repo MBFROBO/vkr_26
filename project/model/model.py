@@ -75,9 +75,9 @@ class Model(Connect_LLM, ContextManager):
         ] = None,
         embedded_context: str | None = None,
         embedding_doc_search: bool = False,
-        triggers: dict | None = None,
-        actions: dict | None = None,
-        modules: dict | None = None,
+        triggers: list | None = None,
+        actions: list | None = None,
+        modules: list | None = None,
     ) -> str:
         """
         Основной метод для генерации ответа на вопрос с использованием контекста.

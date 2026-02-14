@@ -14,8 +14,8 @@ services:
             - redis
         env_file:
             - ./.env
-        # networks:
-        #     - shared_net
+        networks:
+            - shared_net
 
     # embeddings_server:
     #     # build: embedding_model/
@@ -37,8 +37,8 @@ services:
         env_file:
             - ./.env
         
-        # networks:
-        #     - shared_net
+        networks:
+            - shared_net
 
     worker-embeddings:
         build: .
@@ -53,8 +53,8 @@ services:
             - redis
         env_file:
             - ./.env
-        # networks:
-        #     - shared_net
+        networks:
+            - shared_net
 
     celery-beat:
         build: .
@@ -70,14 +70,14 @@ services:
             - CELERY_RESULT_BACKEND=redis://redis:6379/0
         env_file:
             - ./.env
-        # networks:
-        #     - shared_net
+        networks:
+            - shared_net
         
 
     redis:
         image: redis:7
-        # networks:
-        #     - shared_net
+        networks:
+            - shared_net
 
 
     dashboard:
@@ -94,10 +94,10 @@ services:
             - worker
         env_file:
             - ./.env
-        # networks:
-        #     - shared_net
+        networks:
+            - shared_net
 
-# networks:
-#     shared_net:
-#         external: true
-#         name: my-shared-network
+networks:
+    shared_net:
+        external: true
+        name: my-shared-network
