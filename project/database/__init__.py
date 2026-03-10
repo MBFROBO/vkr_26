@@ -7,7 +7,8 @@ from .model import (
     Connections,
     Modules,
     Module_triggers,
-    Module_action
+    Module_action,
+    Module_Modules,
 )
 
 __all__ = [
@@ -21,5 +22,6 @@ __all__ = [
     'Connections',
     'Modules',
     'Module_triggers',
-    'Module_action'
+    'Module_action',
+    'Module_Modules'
 ]

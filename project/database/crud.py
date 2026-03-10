@@ -8,7 +8,8 @@ from .model import (
     Module_triggers,
     Module_action,
     MululeApiDocs,
-    Module_trigger_doc
+    Module_trigger_doc,
+    Module_Modules
 )
 from .connect import BaseConnection
 
@@ -25,9 +26,23 @@ conn_modula_apidocs = BaseConnection(MululeApiDocs, engine=engine)
 conn_module_action = BaseConnection(Module_action, engine=engine_modula)
 conn_module_trigger = BaseConnection(Module_triggers, engine=engine_modula)
 conn_module_configuration = BaseConnection(Module_trigger_doc, engine=engine_modula)
+conn_module_modules = BaseConnection(Module_Modules, engine=engine_modula)
 
 
 class crud:
+
+    @conn_module_modules.connect(validate=False)
+    def read_module_modules(self, module_id: str | None = None):
+        """
+        Docstring for read_module_modules
+
+        Читаем данные из таблицы module БД modula
+        
+        :param self: Description
+        :param module_id: Description
+        :type module_id: str | None
+        """
+        return None
 
     @conn_module_configuration.connect(validate=False)
     def read_module_configuration(self, id: str | None = None):

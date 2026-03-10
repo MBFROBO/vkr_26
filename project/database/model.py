@@ -82,17 +82,9 @@ class Actions(BaseMethods):
 class Modules(BaseMethods):
     __table_name__ = "modules"
     id: str
-    auth_type: Optional[str]
-    author_id: str
+    name: Optional[str]
+    label: Optional[str]
     description: str
-    icon_path: str
-    is_public: str
-    label: str
-    name: str
-    rest_api_base: Optional[str]
-    theme: str
-    webhook_base_url: Optional[str]
-    provider_id: Optional[str]
 
     @classmethod
     def get_id_key(cls):
@@ -156,10 +148,7 @@ class Module_action(BaseMethods):
     label: str
     method_type: str
     name: str
-    module_description: str
     parentmoduleid: str
-    module_label: str
-    module_name: str
     
     @classmethod
     def get_id_key(cls):
@@ -175,10 +164,22 @@ class Module_triggers(BaseMethods):
     description: str
     label: str
     name: str
-    module_description: str
     parentmoduleid: str
-    module_label: str
-    module_name: str
+    input_parameters_id: str
+    input_param_name: str
+    input_param_type: str
+
+    
+    @classmethod
+    def get_id_key(cls):
+        return "id"
+    
+class Module_Modules(BaseMethods):
+    __table_name__ = "module"
+    id: str
+    name: Optional[str]
+    label: Optional[str]
+    description: str
 
     @classmethod
     def get_id_key(cls):

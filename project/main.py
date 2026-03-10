@@ -5,8 +5,9 @@ from typing import Annotated
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from .database import crud
+from .database import crud, main
 from .session import session_object
+from .worker_embedding import shedule_task, parse_documentation_page
 from .worker import (
     create_task,
     start_chat,
@@ -17,7 +18,7 @@ from .worker import (
     celery,
     demo,
     get_context,
-    get_context_api
+    get_context_api,
 )
 
 from .worker_embedding import (
@@ -27,6 +28,7 @@ from .worker_embedding import (
     embed_triggers,
 )
 from .datastruct import Texts
+from sqlalchemy import text
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="project/static"), name="static")
@@ -58,7 +60,7 @@ async def home(request: Request):
     return templates.TemplateResponse("home.html", context={"request": request})
 
 
-@app.post("/chat/demo", status_code=200)
+@app.post("/chat/demo", status_code=200, tags=["Demo"])
 async def demo_chat(prompt: Texts = Form(...)):
     """
     Демоентрационный чат
@@ -77,7 +79,8 @@ async def demo_chat(prompt: Texts = Form(...)):
 
     return {"type": "task", "id": task_id}
 
-@app.get("/chat/history/{session_id}", status_code=200)
+
+@app.get("/chat/history/{session_id}", status_code=200, tags=["History"])
 async def get_history(session_id: str):
     task_id = get_context_api.delay(session_id).id
     try:
@@ -86,12 +89,10 @@ async def get_history(session_id: str):
         return JSONResponse({"error": str(e)}, status_code=500)
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
-    return JSONResponse(
-        {"history": result}
-    )
+    return JSONResponse({"history": result})
 
 
-@app.post("/create_session", status_code=200)
+@app.post("/create_session", status_code=200, tags=["Main pipeline"])
 async def create_session():
     """
     Создаём новую сессию и возвращаем её UUID
@@ -113,7 +114,7 @@ async def create_session():
     return JSONResponse(result)
 
 
-@app.post("/chat/start/{session_id}", status_code=200)
+@app.post("/chat/start/{session_id}", status_code=200, tags=["Main pipeline"])
 async def func_start_chat(session_id: str, request: Request):
     """
     Начинаем чат с пользователем по его UUID сессии
@@ -129,7 +130,7 @@ async def func_start_chat(session_id: str, request: Request):
     return {"type": "task", "message": result}
 
 
-@app.post("/chat/leading_questions/{session_id}", status_code=200)
+@app.post("/chat/leading_questions/{session_id}", status_code=200, tags=["Sub"])
 async def func_leading_questions(
     session_id: str, prompt: Annotated[str | None, Form()] = None
 ):
@@ -154,15 +155,21 @@ async def func_leading_questions(
     return {"type": "task", "id": task_id}
 
 
-@app.post("/chat/send/{session_id}", status_code=200)
+@app.post("/chat/send/{session_id}", status_code=200, tags=["Main pipeline"])
 async def func_chat(session_id: str, question: Annotated[str | None, Form()] = None):
     """
-    Отправляем сообщение в чат с пользователем по его UUID сессии
+        Отправляем сообщение в чат с пользователем по его UUID сессии
     """
-    return JSONResponse({"message": "Chat message sent"})
+
+    actions = "".join(crud().read_actions().__str__())
+    triggers = "".join(crud().read_triggers().__str__())
+    modules = "".join(crud().read_modules().__str__())
+
+    task_id = add_context.delay(session_id, question, triggers, actions, modules).id
+    return {"type": "task", "id": task_id}
 
 
-@app.post("/chat/answers_for_questions/{session_id}", status_code=200)
+@app.post("/chat/answers_for_questions/{session_id}", status_code=200, tags=["Sub"])
 async def answ_for_questions(
     session_id: str,
     answer_1: Annotated[str | None, Form()] = None,
@@ -182,7 +189,7 @@ async def answ_for_questions(
     return {"type": "task", "id": task_id}
 
 
-@app.post("/chat/add_context/{session_id}", status_code=200)
+@app.post("/chat/add_context/{session_id}", status_code=200, tags=["Sub"])
 async def add_context_task(
     session_id: str, correction: Annotated[str | None, Form()] = None
 ):
@@ -196,7 +203,7 @@ async def add_context_task(
     return {"type": "task", "id": task_id}
 
 
-@app.post("/chat/result/{session_id}", status_code=200)
+@app.post("/chat/result/{session_id}", status_code=200, tags=["Main pipeline"])
 async def generate_result_message(session_id: str):
     """
     Генерируем ответ ассистента по UUID сессии
@@ -215,14 +222,15 @@ async def generate_result_message(session_id: str):
         return JSONResponse({"error": str(e)}, status_code=500)
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
-    
-    task_id = generate_result.delay(session_id, actions = _actions['content'], 
-                                    triggers = _triggers['content']).id
+
+    task_id = generate_result.delay(
+        session_id, actions=_actions["content"], triggers=_triggers["content"]
+    ).id
 
     return {"type": "task", "id": task_id}
 
 
-@app.delete("/delete_session/{session_id}", status_code=200)
+@app.delete("/delete_session/{session_id}", status_code=200, tags=["Main pipeline"])
 async def delete_session(session_id: str):
     """
     Завершаем сессию по её UUID
@@ -237,7 +245,7 @@ async def delete_session(session_id: str):
     return JSONResponse({"message": "Session deleted successfully"})
 
 
-@app.post("/create_embedding", status_code=200)
+@app.post("/create_embedding", status_code=200,  tags=["Embedding"])
 async def create_embedding_main(texts: Texts):
     """
     Создаём эмбеддинги текстов
@@ -248,7 +256,7 @@ async def create_embedding_main(texts: Texts):
     return {"type": "task", "id": task_id}
 
 
-@app.get("/tasks/{task_id}")
+@app.get("/tasks/{task_id}", tags=["Main pipeline"])
 async def get_status(task_id):
     task_result = celery.AsyncResult(task_id)
 
@@ -275,3 +283,37 @@ async def get_status(task_id):
         }
 
     return JSONResponse(message)
+
+
+@app.get("/tasks/test/test_syncer", tags=["test"])
+async def startup_event():
+    shedule_task.delay()
+    parse_documentation_page.delay()
+
+
+@app.get("/test/db/connection/modula", tags=["test"])
+def test_db_connection():
+    engine = main.get_enginge_modula()
+    if engine:
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+                return True
+        except Exception as e:
+            print(f"DB connection failed: {e}")
+            return False
+
+    else: 
+        return "Error"
+
+@app.get("/test/db/connection/ai",  tags=["test"])
+def test_db_ai_connection():
+    engine = main.get_engine()
+    if engine:
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("SELECT 1"))
+                return True
+        except Exception as e:
+            print(f"DB connection failed: {e}")
+            return False
