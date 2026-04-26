@@ -17,6 +17,30 @@ services:
         networks:
             - shared_net
 
+    
+    ai_agent_base:
+        image: pgvector/pgvector:pg18-trixie
+        container_name: ai_agent_base
+        environment:
+            POSTGRES_DB: pgvector_db
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres_ai_agent
+        volumes:
+            - ai_agent_base_data:/var/lib/postgresql
+            - ./project/database/sql_requestst/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+        networks:
+            - shared_net
+        ports:
+            - "5435:5432"
+        healthcheck:
+            # Исправлена команда healthcheck (разделён флаг -d)
+            test: [ "CMD-SHELL", "pg_isready -U postgres -d pgvector_db" ]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+        restart: unless-stopped
+
+
     # embeddings_server:
     #     # build: embedding_model/
     #     image: anikdote/ai_agent-worker-embeddings:latest
@@ -99,5 +123,8 @@ services:
 
 networks:
     shared_net:
-        external: true
-        name: my-shared-network
+        driver: bridge
+
+volumes:
+    ai_agent_base_data:
+        
